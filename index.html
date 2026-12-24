@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthur Travel · Vang Vieng Boutique Tours &amp; Flights</title>
+<style>
+  :root {
+    --olive: #1F4E3D;
+    --olive-dark: #143529;
+    --cream: #FBF9F4;
+    --cream-bg: #F5F1E8;
+    --sand: #ECE5D5;
+    --gold: #C5A467;
+    --gold-light: #D9C08B;
+    --bronze: #7A633C;
+    --ink: #162922;
+    --muted: #4E5E57;
+    --border: #D8D1C2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--cream-bg); color: var(--ink); overflow-x: hidden; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Malgun Gothic", "Leelawadee UI", "DokChampa", sans-serif;
+    line-height: 1.5;
+  }
+  .serif { font-family: "Georgia", "Times New Roman", "Noto Serif SC", "Songti SC", serif; }
+
+  .preview-bar {
+    background: linear-gradient(90deg, #143529, #1F4E3D, #3A5A48);
+    color: #F3E5CA;
+    text-align: center;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    border-bottom: 1.5px solid var(--gold);
+  }
+  .preview-bar.hidden { display: none; }
+  .preview-bar strong { color: #FBBF24; }
+
+  .site-nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 20px;
+    box-shadow: 0 3px 14px rgba(31, 78, 61, 0.08);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; }
+  .logo-img {
+    height: 44px; width: auto; border-radius: 7px; border: 1.5px solid var(--gold);
+    display: block; box-shadow: 0 2px 10px rgba(31, 78, 61, 0.14); flex-shrink: 0;
+  }
+  .brand-meta strong { display: block; font-size: 15.5px; color: var(--olive); font-weight: 800; line-height: 1.15; }
+  .brand-meta span { display: block; font-size: 11px; color: var(--bronze); font-weight: 700; }
+
+  .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lang-wrap { position: relative; }
+  .lang-trigger {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1.5px solid #D5CFC0; background: #fff; color: var(--olive);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; transition: all .16s; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(31, 78, 61, 0.06);
+  }
+  .lang-trigger:hover, .lang-wrap.open .lang-trigger { border-color: var(--gold); background: var(--cream); }
+  .lang-caret { font-size: 10px; color: var(--bronze); transition: transform .16s; }
+  .lang-wrap.open .lang-caret { transform: rotate(180deg); }
+  .lang-menu {
+    display: none; position: absolute; right: 0; top: calc(100% + 7px); min-width: 172px;
+    background: #fff; border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px;
+    box-shadow: 0 14px 32px rgba(20, 53, 41, 0.18); z-index: 95;
+  }
+  .lang-menu::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px;
+  }
+  .lang-wrap.open .lang-menu { display: block; }
+  @media (hover: hover) and (pointer: fine) {
+    .lang-wrap:hover .lang-menu { display: block; }
+    .lang-wrap:hover .lang-caret { transform: rotate(180deg); }
+    .lang-wrap:hover .lang-trigger { border-color: var(--gold); background: var(--cream); }
+  }
+  .lang-opt {
+    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+    border: none; background: transparent; color: var(--ink);
+    padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: background .12s;
+  }
+  .lang-opt:hover { background: var(--cream); }
+  .lang-opt.active { background: var(--sand); color: var(--olive); font-weight: 800; }
+  .flag-svg {
+    width: 20px; height: 14px; border-radius: 2px; flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); display: inline-block; vertical-align: middle;
+  }
+  .btn-primary {
+    background: var(--olive); color: #F5EFE4; border: 1.5px solid var(--gold);
+    padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--olive-dark); }
+
+  .hero {
+    position: relative; min-height: 365px; display: flex; align-items: center;
+    padding: 36px 20px; color: var(--cream); overflow: hidden; border-bottom: 2px solid var(--gold);
+    background: #3B442B;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 14%;
+  }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(22, 26, 16, 0.48) 0%, rgba(28, 32, 20, 0.24) 48%, rgba(28, 32, 20, 0.02) 100%);
+  }
+  .hero-in { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; width: 100%; }
+  .hero-box { max-width: 650px; }
+  .hero-pill {
+    display: inline-block; background: rgba(24, 28, 16, 0.42); color: #FFF3D6;
+    border: 1px solid var(--gold-light); font-size: 11px; font-weight: 800;
+    padding: 4px 13px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.8px;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    margin: 0 0 8px; font-size: 32px; font-weight: 800; line-height: 1.15;
+    color: #FFFFFF; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68), 0 1px 4px rgba(0, 0, 0, 0.78);
+  }
+  .hero p {
+    margin: 0 0 15px; font-size: 14.5px; color: #FBF9F4; font-weight: 600;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .h-badge {
+    background: rgba(24, 28, 16, 0.40); border: 1px solid rgba(255, 236, 190, 0.65);
+    color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+  @media (max-width: 760px) {
+    .hero { min-height: 300px; padding: 24px 16px; }
+    .hero-bg { object-position: 64% 18%; }
+    .hero-grad { background: linear-gradient(180deg, rgba(20, 24, 15, 0.14) 0%, rgba(20, 24, 15, 0.40) 100%); }
+    .hero h1 { font-size: 25px; }
+    .hero p { font-size: 13px; }
+  }
+  .hero-cta {
+    display: inline-block; background: linear-gradient(135deg, #132238, #1B2E4B); color: #F0C86E;
+    border: 1.5px solid #D4AF37; text-decoration: none; padding: 10px 22px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 34px; }
+  .sec-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .sec-h { margin: 0; font-size: 22px; font-weight: 800; color: var(--olive); }
+  .sec-sub { margin: 0; font-size: 12.5px; color: var(--bronze); font-weight: 700; }
+
+  .tours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .tours-grid { grid-template-columns: 1fr; } }
+
+  .tour-card {
+    background: var(--cream); border: 1.5px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 8px 20px rgba(31, 78, 61, 0.07);
+    display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s;
+    cursor: pointer;
+  }
+  .tour-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .tour-card.active-tour { border: 2.5px solid var(--bronze); box-shadow: 0 12px 26px rgba(120, 78, 54, 0.16); }
+  .tc-media { position: relative; height: 215px; background: #E4DFD1; overflow: hidden; }
+  .tc-media img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
+  .tc-badge {
+    position: absolute; top: 10px; left: 10px; background: rgba(19, 34, 56, 0.94); color: #F0C86E;
+    border: 1px solid #D4AF37; font-size: 11px; font-weight: 800; letter-spacing: 0.25px;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .tc-body { padding: 14px 15px 15px; flex: 1; display: flex; flex-direction: column; }
+  .tc-body h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--ink); font-weight: 800; line-height: 1.25; }
+  .tc-body p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); flex: 1; }
+  .tier-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+  .tier-pill {
+    background: var(--sand); border: 1px solid #D4C5AE; color: #4A3828;
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  }
+  .tc-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 10px; border-top: 1px solid #E8E2D5;
+  }
+  .tc-price { font-size: 17px; font-weight: 900; color: var(--bronze); white-space: nowrap; }
+  .tc-price small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .tc-actions { display: flex; gap: 6px; align-items: center; }
+  .tc-det-btn {
+    background: #fff; color: var(--olive); border: 1.5px solid var(--gold);
+    padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .tc-det-btn:hover { background: var(--sand); }
+  .tc-btn {
+    background: var(--olive); color: var(--cream); border: 1px solid var(--gold);
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .tc-clickable { cursor: pointer; }
+  .cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 120;
+    background: rgba(20, 23, 14, 0.65); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 14px;
+    overscroll-behavior: contain;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 560px; max-height: 86dvh; max-height: 86vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--cream); border: 2px solid var(--gold); border-radius: 18px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); position: relative;
+  }
+  .modal-hero { position: relative; height: 210px; background: #191B14; flex-shrink: 0; }
+  .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .md-gallery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px;
+  }
+  .md-gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 520px) {
+    .md-gallery-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .md-photo-tile {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+    cursor: pointer; border: 1.5px solid var(--border); background: #191B14;
+    padding: 0; display: block; width: 100%;
+  }
+  .md-photo-tile img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.35s ease;
+  }
+  .md-photo-tile:hover img { transform: scale(1.06); }
+  .md-photo-cap {
+    position: absolute; inset: auto 0 0 0; padding: 20px 8px 8px;
+    background: linear-gradient(to top, rgba(20, 22, 15, 0.82), rgba(20, 22, 15, 0));
+    color: #fff; font-size: 12px; font-weight: 700; text-align: center;
+    letter-spacing: 0.2px; pointer-events: none;
+  }
+  .md-photo-zoom {
+    position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(20, 22, 15, 0.65); color: #F7F4EB; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(203, 181, 130, 0.6); pointer-events: none;
+  }
+  .md-video-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+  }
+  @media (max-width: 540px) {
+    .md-video-grid { grid-template-columns: 1fr; }
+  }
+  .md-vid-card {
+    border-radius: 11px; overflow: hidden; border: 1.5px solid var(--border); background: #10120D;
+  }
+  .md-vid-card video {
+    width: 100%; height: 260px; object-fit: contain; display: block; background: #10120D;
+  }
+  .md-vid-lbl {
+    padding: 7px 10px; background: var(--olive); color: #F7F4EB;
+    font-size: 12px; font-weight: 700; text-align: center;
+  }
+  .lb-backdrop {
+    position: fixed; inset: 0; z-index: 120; background: rgba(14, 16, 11, 0.94);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+    flex-direction: column; gap: 10px;
+  }
+  .lb-backdrop.open { display: flex; }
+  .lb-stage {
+    position: relative; max-width: min(92vw, 960px); max-height: 80vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 78vh; border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6); display: block; object-fit: contain;
+  }
+  .lb-cap { color: #F7F4EB; font-size: 14px; font-weight: 700; text-align: center; }
+  .lb-close {
+    position: fixed; top: 16px; right: 18px; width: 38px; height: 38px; border-radius: 50%;
+    border: 1.5px solid var(--gold); background: rgba(20, 53, 41, 0.9); color: #fff;
+    font-size: 18px; font-weight: 900; cursor: pointer; z-index: 125;
+  }
+  .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%); width: 42px; height: 42px;
+    border-radius: 50%; border: 1.5px solid rgba(203, 181, 130, 0.85);
+    background: rgba(20, 53, 41, 0.85); color: #fff; font-size: 22px; font-weight: 800;
+    cursor: pointer; z-index: 125; display: flex; align-items: center; justify-content: center;
+  }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
+  .modal-close {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--gold); background: rgba(20, 53, 41, 0.85); color: #fff;
+    font-size: 16px; font-weight: 900; cursor: pointer; z-index: 5;
+  }
+  .modal-body {
+    padding: 15px 17px 18px; flex: 1 1 auto; min-height: 0;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; touch-action: pan-y;
+  }
+  body.modal-open { overflow: hidden; }
+  .modal-pill {
+    display: inline-block; background: var(--sand); color: var(--bronze);
+    border: 1px solid var(--gold); font-size: 11px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .modal-body h3 { margin: 0 0 6px; font-size: 20px; color: var(--olive); }
+  .modal-intro { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .modal-sec {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 9px;
+  }
+  .modal-sec h4 { margin: 0 0 5px; font-size: 12.5px; color: var(--olive); font-weight: 800; }
+  .modal-sec ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: #1F4E3D; line-height: 1.55; }
+  .modal-book-btn {
+    width: 100%; margin-top: 6px; background: var(--olive); color: var(--cream);
+    border: 1.5px solid var(--gold); border-radius: 10px; padding: 11px; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+
+  .more-note {
+    background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 9px 14px; font-size: 12px; color: var(--bronze); font-weight: 700;
+    text-align: center; margin-bottom: 22px;
+  }
+
+  .book-shell {
+    background: var(--cream); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 20px; box-shadow: 0 12px 30px rgba(31, 78, 61, 0.09); margin-bottom: 22px;
+  }
+  .book-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .book-top h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--olive); }
+  .sel-tour-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .selected-tour-badge {
+    background: #EFE9DD; color: var(--bronze); border: 1.5px solid var(--gold);
+    font-size: 12.5px; font-weight: 800; padding: 4px 13px; border-radius: 999px;
+  }
+  .switch-tour-btn {
+    background: #fff; color: var(--olive); border: 1px solid #D5CFC0;
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    cursor: pointer; text-decoration: none;
+  }
+  .switch-tour-btn:hover { background: var(--sand); border-color: var(--gold); }
+
+  .book-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .book-layout { grid-template-columns: 1fr; } }
+
+  .panel-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .panel-h { font-size: 13.5px; font-weight: 800; color: var(--olive); margin: 0 0 10px; }
+
+  .pax-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: linear-gradient(135deg, #FBF6E8, #F3E9D2);
+    border: 2px solid var(--gold); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(176, 141, 87, 0.22);
+  }
+  .pax-ctrl { display: flex; align-items: center; gap: 7px; }
+  .pax-btn {
+    width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--olive);
+    background: var(--olive); color: var(--cream); font-size: 18px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(31, 78, 61, 0.2);
+  }
+  .pax-btn:hover { background: var(--olive-dark); }
+  .pax-val {
+    min-width: 44px; height: 34px; line-height: 30px; text-align: center;
+    font-size: 18px; font-weight: 900; color: var(--olive);
+    background: #fff; border: 2px solid var(--gold); border-radius: 9px;
+    box-shadow: inset 0 1px 3px rgba(31, 78, 61, 0.08);
+  }
+  .price-live { text-align: right; }
+  .price-live strong { display: block; font-size: 20px; font-weight: 900; color: var(--bronze); line-height: 1.1; }
+  .price-live span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13.5px; font-weight: 800; color: var(--olive); }
+  .cal-nav { border: 1px solid #D5CFC0; background: var(--cream); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; font-weight: 800; }
+  .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-weekdays span { font-size: 10.5px; font-weight: 800; color: var(--bronze); padding-bottom: 4px; }
+  .cal-day {
+    height: 32px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; border: 1px solid #EFECE4; background: var(--cream); cursor: pointer;
+  }
+  .cal-day.disabled { background: #F7F5F0; color: #C9C4B8; cursor: not-allowed; border-color: transparent; }
+  .cal-day.selected { background: var(--olive); color: #F5EFE4; border-color: var(--gold); font-weight: 900; }
+
+  .slot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .slot-btn {
+    text-align: left; background: var(--cream); border: 1.5px solid #D5CFC0; border-radius: 9px;
+    padding: 9px 11px; cursor: pointer;
+  }
+  .slot-btn.active { border-color: var(--olive); background: var(--sand); box-shadow: inset 0 0 0 1px var(--gold); }
+  .slot-btn strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .slot-btn span { font-size: 11px; color: var(--bronze); font-weight: 700; }
+
+  .fg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .fg-grid { grid-template-columns: 1fr; } }
+  .fg label { display: block; font-size: 11px; font-weight: 800; color: var(--olive); margin-bottom: 3px; }
+  .fg input, .fg select {
+    width: 100%; padding: 8px 10px; border: 1.5px solid #D5CFC0; border-radius: 8px;
+    font-size: 12.5px; background: var(--cream); color: var(--ink);
+  }
+  .fg-full { grid-column: 1 / -1; }
+  .loc-row { display: flex; gap: 6px; align-items: stretch; }
+  .loc-row input { flex: 1; min-width: 0; }
+  .loc-btn {
+    flex-shrink: 0; border: 1.5px solid var(--olive); background: var(--sand); color: var(--olive);
+    border-radius: 8px; padding: 0 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .loc-btn:hover { background: var(--olive); color: var(--cream); }
+  .loc-btn:disabled { opacity: 0.6; cursor: wait; }
+  .loc-hint { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .travel-box {
+    background: var(--cream); border: 1px solid #D8D1C2; border-radius: 10px;
+    padding: 10px 11px; margin-bottom: 12px;
+  }
+  .travel-head {
+    font-size: 11.5px; font-weight: 800; color: var(--olive); margin-bottom: 8px;
+  }
+  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .travel-grid { grid-template-columns: 1fr; } }
+  .train-fields {
+    display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #D5CFC0;
+  }
+  .train-fields.open { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .train-fields.open { grid-template-columns: 1fr; } }
+  .pay-info-box {
+    background: var(--cream); border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 9px 11px; margin-bottom: 12px; font-size: 11.5px; color: var(--ink);
+  }
+  .pay-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; align-items: center; }
+  .pay-pill {
+    background: #fff; border: 1px solid #D5CFC0; border-radius: 999px;
+    padding: 2.5px 9px; font-size: 11px; font-weight: 800; color: var(--olive);
+    text-decoration: none;
+  }
+  a.pay-pill:hover { background: var(--sand); border-color: var(--gold); }
+  .pay-fee-note { font-size: 11px; color: #9A3412; font-weight: 700; }
+  .terms-consent {
+    background: #FBF7EC; border: 1.5px solid #D4C5AE; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; transition: border-color .16s, box-shadow .16s;
+  }
+  .terms-consent.warn {
+    border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+  }
+  .terms-row {
+    display: flex; align-items: flex-start; gap: 9px; cursor: pointer; font-size: 12px; color: var(--ink); font-weight: 700;
+  }
+  .terms-row input[type="checkbox"] {
+    width: 17px; height: 17px; margin-top: 2px; accent-color: var(--olive); cursor: pointer; flex-shrink: 0;
+  }
+  .terms-link {
+    color: var(--bronze); font-weight: 900; text-decoration: underline; text-underline-offset: 2px;
+    background: none; border: none; padding: 0; font: inherit; cursor: pointer;
+  }
+  .terms-link:hover { color: var(--olive); }
+  .terms-summary { font-size: 11px; color: var(--muted); margin: 5px 0 0 26px; line-height: 1.45; }
+  .terms-err { display: none; font-size: 11.5px; color: #B91C1C; font-weight: 800; margin: 6px 0 0 26px; }
+  .terms-consent.warn .terms-err { display: block; }
+  .terms-modal-head {
+    background: var(--olive); color: var(--cream); padding: 14px 48px 12px 16px;
+    border-bottom: 2px solid var(--gold); position: relative; flex-shrink: 0;
+  }
+  .terms-modal-head h3 { margin: 0; font-size: 17px; color: #FBF9F4; line-height: 1.25; }
+  .terms-modal-head p { margin: 3px 0 0; font-size: 11.5px; color: #E8D5A8; }
+  .terms-modal-foot {
+    padding: 10px 15px 14px; background: var(--cream);
+    border-top: 1px solid var(--border); flex-shrink: 0;
+  }
+  #terms-modal .modal-card { max-width: 620px; }
+  #terms-modal .modal-sec h4 { font-size: 13px; margin-bottom: 6px; }
+  #terms-modal .modal-sec ul { font-size: 13px; line-height: 1.58; }
+  #terms-modal .modal-sec li { margin-bottom: 5px; }
+  #terms-modal .modal-book-btn { margin-top: 0; }
+  .tm-full-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; margin-bottom: 10px; }
+  .tm-full-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--olive); font-weight: 900; border-bottom: 1px solid #ECE5D5; padding-bottom: 4px; }
+  .tm-full-box h5 { margin: 9px 0 4px; font-size: 12.5px; color: var(--bronze); font-weight: 800; }
+  .tm-full-box p { margin: 0 0 6px; font-size: 12.5px; color: #2C2E20; line-height: 1.55; }
+  .tm-full-box ul { margin: 0 0 7px; padding-left: 18px; font-size: 12.5px; color: #2C2E20; line-height: 1.52; }
+  .tm-full-box li { margin-bottom: 3px; }
+  .tm-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: 12px; }
+  .tm-tbl th, .tm-tbl td { border: 1px solid #D8D1C2; padding: 5px 8px; text-align: left; }
+  .tm-tbl th { background: var(--sand); color: var(--olive); font-weight: 800; }
+  .tm-note-banner { background: #FBF7EC; border: 1px dashed var(--gold); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: var(--bronze); margin-bottom: 9px; }
+  .weight-box {
+    display: none; background: var(--sand); border: 1.5px solid #D4C5AE;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+  }
+  .weight-box.open { display: block; }
+  .weight-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .weight-head strong { font-size: 12px; color: var(--olive); font-weight: 800; }
+  .weight-head span { font-size: 10.5px; color: var(--bronze); font-weight: 700; }
+  .weight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 460px) { .weight-grid { grid-template-columns: 1fr; } }
+  .weight-item label { display: block; font-size: 10.5px; font-weight: 800; color: var(--olive); margin-bottom: 3px; }
+  .weight-input-wrap {
+    display: flex; align-items: center; background: #fff; border: 1.5px solid #D5CFC0;
+    border-radius: 8px; overflow: hidden;
+  }
+  .weight-input-wrap:focus-within { border-color: var(--olive); }
+  .weight-input-wrap input {
+    border: none; width: 100%; padding: 7px 9px; font-size: 12.5px; background: transparent; color: var(--ink); outline: none;
+  }
+  .weight-unit {
+    padding: 0 9px; font-size: 11px; font-weight: 800; color: var(--bronze);
+    background: var(--cream); border-left: 1px solid #E2DAC9; align-self: stretch; display: flex; align-items: center;
+  }
+  .submit-btn {
+    width: 100%; background: var(--olive); color: var(--cream); border: 1.5px solid var(--gold);
+    border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .submit-btn:hover { background: var(--olive-dark); }
+
+  .receipt-card {
+    display: none; margin-top: 14px; background: #FFFDF8; border: 2px solid #2E6F40;
+    border-radius: 14px; padding: 15px; box-shadow: 0 10px 24px rgba(46, 111, 64, 0.14);
+  }
+  .receipt-card.open { display: block; }
+  .rc-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1.5px dashed #C7BFA9; margin-bottom: 10px;
+  }
+  .rc-badge { background: #166534; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+  .rc-id { font-size: 12px; font-weight: 800; color: var(--bronze); font-family: monospace; }
+  .rc-rows { font-size: 12.5px; line-height: 1.75; margin-bottom: 12px; }
+  .rc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rc-wa {
+    flex: 1; min-width: 190px; text-align: center; text-decoration: none;
+    background: #16A34A; color: #fff; font-weight: 900; font-size: 13px;
+    padding: 10px 14px; border-radius: 9px;
+  }
+  .rc-email {
+    flex: 1; min-width: 160px; text-align: center; background: var(--sand); color: var(--olive);
+    border: 1.5px solid var(--gold); font-weight: 800; font-size: 12.5px; padding: 9px 12px; border-radius: 9px; cursor: pointer;
+  }
+
+  .host-card {
+    background: linear-gradient(135deg, #132238, #1B2E4B); border: 1.5px solid var(--gold); border-radius: 14px;
+    padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(19, 34, 56, 0.22);
+  }
+  .greview-section {
+    text-align: center; margin-bottom: 22px;
+  }
+  .greview-card {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #ffffff; border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 20px 38px 18px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 8px 22px rgba(31, 78, 61, 0.07);
+    transition: transform .16s, border-color .16s, box-shadow .16s;
+    max-width: 100%;
+  }
+  .greview-card:hover {
+    transform: translateY(-2px); border-color: var(--gold);
+    box-shadow: 0 12px 28px rgba(31, 78, 61, 0.13);
+  }
+  .gr-top {
+    font-size: 19px; font-weight: 900; letter-spacing: 1.4px; color: #18181b; margin-bottom: 6px;
+  }
+  .gr-stars {
+    display: flex; gap: 4px; margin-bottom: 7px;
+  }
+  .gr-stars svg { width: 25px; height: 25px; fill: #F5B400; }
+  .gr-sub {
+    font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 10px;
+  }
+  .gr-sub u { color: var(--olive); text-underline-offset: 3px; }
+  .gr-google {
+    font-family: "Product Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 25px; font-weight: 700; letter-spacing: -0.5px; line-height: 1;
+    user-select: none;
+  }
+  .host-left { display: flex; align-items: center; gap: 14px; }
+  .host-logo { height: 52px; width: auto; border-radius: 10px; border: 1.5px solid var(--gold); display: block; flex-shrink: 0; box-shadow: 0 3px 10px rgba(31, 78, 61, 0.14); }
+  .host-info h3 { margin: 0 0 3px; font-size: 16px; color: var(--cream); font-weight: 800; }
+  .host-info p { margin: 0; font-size: 12.5px; color: #E6DEC8; }
+  .host-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .host-btn {
+    background: rgba(251, 249, 244, 0.10); border: 1.5px solid var(--gold); color: var(--cream); text-decoration: none;
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; transition: all .16s;
+  }
+  .host-btn:hover { background: var(--gold); color: var(--olive-dark); }
+
+  footer {
+    text-align: center; padding: 14px 16px 26px; font-size: 11.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar hidden" id="preview-bar" style="display:none;"></div>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="#top">
+      <img class="logo-img" src="assets/arthur_travel_logo.jpg?v=2" alt="Arthur Travel Logo">
+      <div class="brand-meta">
+        <strong>Arthur Travel</strong>
+        <span id="brand-sub">Hot Air Balloon &amp; Paramotor</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <div class="lang-wrap" id="lang-wrap">
+        <button type="button" class="lang-trigger" id="lang-trigger" onclick="toggleLangMenu()">
+          <span id="cur-flag"></span>
+          <span id="cur-lang-name">English</span>
+          <span class="lang-caret">▾</span>
+        </button>
+        <div class="lang-menu" id="lang-menu"></div>
+      </div>
+      <a class="btn-primary" id="nav-cta" href="#book-now">Book Now →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <img class="hero-bg" src="assets/hero_vangvieng_bright.jpg" alt="Vang Vieng Hot Air Balloon">
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <div class="hero-box">
+      <span class="hero-pill" id="hero-pill">✨ VANG VIENG LOCAL OPERATOR · DIRECT BOOKING</span>
+      <h1 class="serif" id="hero-h">Discover Beyond Boundaries in Vang Vieng</h1>
+      <p id="hero-p">Authentic Nam Song River kayaking, sunrise/sunset hot air balloons &amp; scenic paramotor flights — instant confirmation directly with our local team.</p>
+      <div class="hero-badges">
+        <span class="h-badge" id="hb-1">✓ Operator Direct Pricing</span>
+        <span class="h-badge" id="hb-2">🚐 Hotel Pickup Included</span>
+        <span class="h-badge" id="hb-3">🎟️ Instant Booking Slip</span>
+      </div>
+      <a class="hero-cta" id="hero-cta" href="#book-now">Check Prices &amp; Book Now ↓</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="sec-row" id="activities-sec">
+    <h2 class="sec-h serif" id="sec-h">Curated Vang Vieng Experiences</h2>
+    <p class="sec-sub" id="sec-sub">Real local photos · Instant group tier calculator · No hidden fees</p>
+  </div>
+
+  <div class="tours-grid" id="tours-grid"></div>
+
+  <div class="more-note" id="more-note">
+    📌 More local Vang Vieng adventures (Blue Lagoon, Caving &amp; Tubing) can be added here anytime as final packages are confirmed.
+  </div>
+
+  <section class="book-shell" id="book-now">
+    <div class="book-top">
+      <h2 class="serif" id="book-h">Reserve &amp; Instant Guest Confirmation</h2>
+      <div class="sel-tour-wrap">
+        <span class="selected-tour-badge" id="sel-tour-badge">Nam Song River Kayaking</span>
+        <a class="switch-tour-btn" href="#activities-sec" id="btn-switch-tour">↑ Change</a>
+      </div>
+    </div>
+
+    <div class="book-layout">
+      <div class="panel-card">
+        <div class="panel-h" id="lbl-step1">1. Choose Guests, Date &amp; Preferred Slot</div>
+        <div class="pax-bar">
+          <div>
+            <strong style="font-size:13px;display:block;color:var(--olive);" id="lbl-pax">Number of Guests</strong>
+            <span style="font-size:11px;color:var(--muted);" id="tier-hint">Auto group pricing applied</span>
+          </div>
+          <div class="pax-ctrl">
+            <button class="pax-btn" type="button" onclick="changePax(-1)">−</button>
+            <span class="pax-val" id="pax-val">1</span>
+            <button class="pax-btn" type="button" onclick="changePax(1)">+</button>
+          </div>
+          <div class="price-live">
+            <strong id="live-total">$55</strong>
+            <span id="live-unit">$55 / person</span>
+          </div>
+        </div>
+
+        <div class="cal-header">
+          <button class="cal-nav" type="button" id="cal-prev" onclick="shiftMonth(-1)">&lt;</button>
+          <span id="cal-month">December 2026</span>
+          <button class="cal-nav" type="button" id="cal-next" onclick="shiftMonth(1)">&gt;</button>
+        </div>
+        <div class="cal-weekdays" id="cal-weekdays"></div>
+        <div class="cal-days" id="cal-days"></div>
+
+        <div class="slot-row">
+          <button class="slot-btn active" type="button" id="slot-am" onclick="selectSlot('am')">
+            <strong id="lbl-am">☀️ Morning Slot</strong>
+            <span id="sub-am">05:30 / 09:00 Departure</span>
+          </button>
+          <button class="slot-btn" type="button" id="slot-pm" onclick="selectSlot('pm')">
+            <strong id="lbl-pm">🌅 Sunset / Afternoon</strong>
+            <span id="sub-pm">13:30 / 16:00 Departure</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-h" id="lbl-step2">2. Passenger Details &amp; Confirmation Slip</div>
+        <div class="fg-grid">
+          <div class="fg">
+            <label id="lbl-name">Full Name</label>
+            <input type="text" id="in-name" placeholder="e.g. Alex Chen">
+          </div>
+          <div class="fg">
+            <label id="lbl-email">Guest Email</label>
+            <input type="email" id="in-email" placeholder="e.g. guest@example.com">
+          </div>
+          <div class="fg">
+            <label id="lbl-hotel">Hotel / Guesthouse Pickup</label>
+            <input type="text" id="in-hotel" placeholder="e.g. Riverside Boutique">
+          </div>
+          <div class="fg">
+            <label id="lbl-phone">Your WhatsApp / Phone</label>
+            <input type="text" id="in-phone" placeholder="+856 20 ...">
+          </div>
+          <div class="fg fg-full">
+            <label id="lbl-pickup-map">Pickup Google Maps Location (Optional)</label>
+            <div class="loc-row">
+              <input type="text" id="in-pickup-map" placeholder="Paste Google Maps link or tap GPS button">
+              <button type="button" class="loc-btn" id="btn-gps" onclick="fillCurrentLocation()">📍 Use GPS</button>
+            </div>
+            <div class="loc-hint" id="lbl-map-hint">Leave blank to auto-create a Google Maps link from your hotel name.</div>
+          </div>
+          <div class="fg fg-full">
+            <div class="travel-box">
+              <div class="travel-head" id="lbl-travel-h">🚆 Arrival &amp; Departure Info (Optional)</div>
+              <div class="travel-grid">
+                <div>
+                  <label id="lbl-arr-mode">Arriving in Vang Vieng By</label>
+                  <select id="sel-arr-mode" onchange="toggleTrainFields()"></select>
+                </div>
+                <div>
+                  <label id="lbl-dep-info">Departure Date / Method</label>
+                  <input type="text" id="in-dep-info" placeholder="e.g. Dec 19, 14:00 Train">
+                </div>
+              </div>
+              <div class="train-fields" id="train-fields">
+                <div>
+                  <label id="lbl-train-no">Train Number</label>
+                  <input type="text" id="in-train-no" placeholder="e.g. C82 / K12">
+                </div>
+                <div>
+                  <label id="lbl-train-time">Train Arrival Date &amp; Time</label>
+                  <input type="text" id="in-train-time" placeholder="e.g. Dec 17, 10:30 AM">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fg fg-full">
+            <label id="lbl-pay">Preferred Payment Method</label>
+            <select id="sel-pay"></select>
+          </div>
+        </div>
+        <div class="pay-info-box">
+          <div class="pay-pills">
+            <span class="pay-pill" id="pp-cash">💵 Cash</span>
+            <span class="pay-pill" id="pp-card">💳 Card</span>
+            <a class="pay-pill" id="pp-loca" href="https://loca.la/locapay/" target="_blank" rel="noopener">🔗 Loca Pay Link ↗</a>
+          </div>
+          <div class="pay-fee-note" id="lbl-card-fee">⚠️ Pay Cash/Card at office 1 day prior (local card fee: Visa 3%, Mastercard 6%), or pay online via Loca Pay.</div>
+        </div>
+        <div class="weight-box" id="weight-box">
+          <div class="weight-head">
+            <strong id="lbl-weight-h">⚖️ Weight for Each Passenger (kg)</strong>
+            <span id="lbl-weight-sub">Required for Hot Air Balloon &amp; Paramotor safety</span>
+          </div>
+          <div class="weight-grid" id="weight-grid"></div>
+        </div>
+        <div class="terms-consent" id="terms-consent">
+          <label class="terms-row">
+            <input type="checkbox" id="chk-terms" onchange="clearTermsWarn()">
+            <span>
+              <span id="lbl-terms-pre">I have read and agree to the</span>
+              <button type="button" class="terms-link" id="btn-open-terms" onclick="event.preventDefault(); openTermsModal()">Terms &amp; Conditions</button>
+            </span>
+          </label>
+          <div class="terms-summary" id="lbl-terms-sum">Book with Confidence: free reschedule or full refund if cancelled due to weather/safety before start (transport already provided is non-refundable).</div>
+          <div class="terms-err" id="lbl-terms-err">⚠️ Please review and tick the Terms &amp; Conditions box before generating your booking.</div>
+        </div>
+        <button class="submit-btn" type="button" id="btn-generate" onclick="generateReceipt()">🎟️ Generate Booking Confirmation &amp; Send</button>
+
+        <div class="receipt-card" id="receipt-card">
+          <div class="rc-top">
+            <span class="rc-badge" id="rc-badge">✓ BOOKING REQUEST READY</span>
+            <span class="rc-id" id="rc-id">REF: AT-20261215-101</span>
+          </div>
+          <div class="rc-rows" id="rc-rows"></div>
+          <div class="rc-actions">
+            <a class="rc-wa" id="rc-wa-link" target="_blank" rel="noopener" href="#">💬 Send via WhatsApp Now</a>
+            <button class="rc-email" type="button" id="rc-email-btn" onclick="openEmailSummary()">✉️ Email Confirmation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="greview-section">
+    <a class="greview-card" id="greview-link" href="https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac" target="_blank" rel="noopener">
+      <div class="gr-top" id="gr-top">EXCELLENT</div>
+      <div class="gr-stars" aria-label="5 out of 5 stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="gr-sub" id="gr-sub"><u>Read our verified Google reviews ↗</u></div>
+      <div class="gr-google notranslate" translate="no"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>
+    </a>
+  </section>
+
+  <section class="host-card">
+    <div class="host-left">
+      <img class="host-logo" src="assets/arthur_travel_logo.jpg?v=2" alt="Arthur Travel Logo">
+      <div class="host-info">
+        <h3 class="serif" id="host-h">Arthur Travel · Vang Vieng Office</h3>
+        <p id="host-p">Vang Vieng, Laos · Direct WhatsApp: +856 20 29 290 245</p>
+      </div>
+    </div>
+    <div class="host-links">
+      <a class="host-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac" id="btn-map">📍 Arthur Travel Map</a>
+      <a class="host-btn" target="_blank" rel="noopener" href="https://wa.me/8562029290245" id="btn-chat">💬 Chat on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-txt">© 2026 Arthur Travel · Vang Vieng, Laos · Domain reserved: arthur-travel-vangvieng.la</span>
+</footer>
+
+<div class="modal-backdrop" id="tour-modal" onclick="if(event.target===this) closeDetails()">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-hero" id="md-hero">
+      <img id="md-img" src="" alt="">
+      <button class="modal-close" type="button" onclick="closeDetails()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="modal-pill" id="md-badge"></span>
+      <h3 class="serif" id="md-title"></h3>
+      <p class="modal-intro" id="md-intro"></p>
+      <div class="modal-sec" id="md-gallery-sec" style="display:none;">
+        <h4 id="md-h-gallery">Photo &amp; Video Gallery</h4>
+        <div class="md-gallery-grid" id="md-photo-grid"></div>
+        <div class="md-video-grid" id="md-video-grid"></div>
+      </div>
+      <div class="modal-sec">
+        <h4 id="md-h-hi">Highlights &amp; Experience</h4>
+        <ul id="md-ul-hi"></ul>
+      </div>
+      <div class="modal-sec">
+        <h4 id="md-h-inc">What's Included</h4>
+        <ul id="md-ul-inc"></ul>
+      </div>
+      <div class="modal-sec">
+        <h4 id="md-h-note">Good to Know</h4>
+        <ul id="md-ul-note"></ul>
+      </div>
+      <button class="modal-book-btn" type="button" id="md-book-btn" onclick="bookFromModal()">Select This Tour &amp; Calculate →</button>
+    </div>
+  </div>
+</div>
+
+<div class="lb-backdrop" id="img-lightbox" onclick="if(event.target===this) closeLightbox()">
+  <button class="lb-close" type="button" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lb-prev" type="button" onclick="stepLightbox(-1)" aria-label="Previous">‹</button>
+  <button class="lb-nav lb-next" id="lb-next" type="button" onclick="stepLightbox(1)" aria-label="Next">›</button>
+  <div class="lb-stage"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<div class="modal-backdrop" id="terms-modal" onclick="if(event.target===this) closeTermsModal()">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="terms-modal-head">
+      <h3 class="serif" id="tm-title">Terms &amp; Conditions · Arthur Travel</h3>
+      <p id="tm-sub">Scroll to read all terms carefully before booking</p>
+      <button class="modal-close" type="button" onclick="closeTermsModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="tm-body"></div>
+    <div class="terms-modal-foot">
+      <button class="modal-book-btn" type="button" id="tm-agree-btn" onclick="acceptTermsFromModal()">✓ I Have Read &amp; Agree to These Terms</button>
+    </div>
+  </div>
+</div>
+
+<script src="./terms-i18n.js?v=1"></script>
+<script>
+const SITE_CONFIG = {
+  previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
+  whatsapp: '8562029290245',
+  notifyEmail: '', // Ready to bind client email once provided
+  domain: 'arthur-travel-vangvieng.la',
+  tours: [
+    {
+      id: 'balloon',
+      requiresWeight: true,
+      img: 'assets/balloon_sunrise_aerial.jpg',
+      pos: 'center 42%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/balloon_sunrise_aerial.jpg',
+          pos: 'center 42%',
+          label: { en: 'Sunrise Aerial', fr: 'Vue aérienne', de: 'Luftaufnahme', hi: 'हवाई दृश्य', ru: 'Вид с высоты', zh: '朝霞俯瞰' }
+        },
+        {
+          type: 'img',
+          src: 'assets/balloon_golden_mist.jpg',
+          pos: 'center 48%',
+          label: { en: 'Golden Sunrise', fr: 'Lever du soleil', de: 'Sonnenaufgang', hi: 'सूर्योदय दृश्य', ru: 'Рассвет в горах', zh: '金色日出' }
+        },
+        {
+          type: 'img',
+          src: 'assets/balloon_sunrise_fleet.jpg',
+          pos: 'center 40%',
+          label: { en: 'Sunrise Balloon Fleet', fr: 'Envol de montgolfières', de: 'Ballons im Morgenlicht', hi: 'सूर्योदय बलून उड़ान', ru: 'Шары на рассвете', zh: '日出热气球群' }
+        }
+      ],
+      flatPrice: 119,
+      badge: {
+        en: '25–30 Mins Scenic Flight',
+        fr: 'Vol panoramique 25–30 min',
+        de: '25–30 Min. Panoramarundflug',
+        hi: '25–30 मिनट की दर्शनीय उड़ान',
+        ru: 'Полёт 25–30 минут',
+        zh: '高空飞行 25–30 分钟'
+      },
+      name: {
+        en: 'Hot Air Balloon Over Vang Vieng',
+        fr: 'Montgolfière au-dessus de Vang Vieng',
+        de: 'Heißluftballon über Vang Vieng',
+        hi: 'वांग विएंग हॉट एयर बलून',
+        ru: 'Полёт на воздушном шаре',
+        zh: '万荣全景热气球体验'
+      },
+      desc: {
+        en: 'Float gently high above Vang Vieng with the sun, taking in breathtaking views of Laos from above. Includes hotel pickup & 25–30 min flight.',
+        fr: 'Flottez doucement au-dessus de Vang Vieng avec le soleil et admirez le Laos vu du ciel. Transfert hôtel et vol de 25–30 min inclus.',
+        de: 'Schweben Sie sanft mit der Sonne über Vang Vieng und genießen Sie atemberaubende Ausblicke auf Laos. Inkl. Hoteltransfer & 25–30 Min. Flug.',
+        hi: 'सूरज के साथ वांग विएंग के आसमान में शांति से उड़ें और लाओस के अद्भुत नज़ारे देखें। होटल पिकअप और 25–30 मिनट की उड़ान शामिल।',
+        ru: 'Плавно поднимитесь над Ванг Вьенгом вместе с солнцем и насладитесь видами Лаоса с высоты. Трансфер из отеля и полёт 25–30 мин включены.',
+        zh: '迎着朝阳乘热气球缓缓升空，俯瞰万荣群峰与南松河震撼全景（含酒店往返接送及 25–30 分钟飞行）。'
+      },
+      tierLabels: {
+        en: ['25–30 Mins Flight', 'Sunrise / Sunset', 'Hotel Transfer'],
+        fr: ['Vol 25–30 min', 'Lever / Coucher', 'Transfert inclus'],
+        de: ['25–30 Min. Flug', 'Sonnenauf-/-untergang', 'Hoteltransfer'],
+        hi: ['25–30 मिनट उड़ान', 'सूर्योदय / सूर्यास्त', 'होटल ट्रांसफर'],
+        ru: ['Полёт 25–30 мин', 'Рассвет / Закат', 'Трансфер из отеля'],
+        zh: ['25–30分钟飞行', '日出/日落场', '含酒店接送']
+      },
+      fromTxt: {
+        en: '$119 / pax',
+        fr: '119$ / pers.',
+        de: '119$ / Pers.',
+        hi: '$119 / व्यक्ति',
+        ru: '$119 / чел.',
+        zh: '$119 / 位'
+      },
+      amSub: {
+        en: '05:30 AM Sunrise Pickup',
+        fr: '05h30 Lever du soleil',
+        de: '05:30 Uhr Sonnenaufgang',
+        hi: 'सुबह 05:30 सूर्योदय पिकअप',
+        ru: '05:30 Рассветный вылет',
+        zh: '05:30 日出早场接送'
+      },
+      pmSub: {
+        en: '16:00 PM Sunset Pickup',
+        fr: '16h00 Coucher du soleil',
+        de: '16:00 Uhr Sonnenuntergang',
+        hi: 'शाम 16:00 सूर्यास्त पिकअप',
+        ru: '16:00 Закатный вылет',
+        zh: '16:00 日落夕阳接送'
+      },
+      details: {
+        duration: {
+          en: '25–30 Minutes Tour Flight (Sunrise or Sunset)',
+          fr: 'Vol de 25 à 30 minutes (Lever ou coucher du soleil)',
+          de: '25–30 Minuten Rundflug (Sonnenauf- oder -untergang)',
+          hi: '25–30 मिनट की दर्शनीय उड़ान (सूर्योदय या सूर्यास्त)',
+          ru: 'Полёт 25–30 минут (Рассвет или закат)',
+          zh: '25–30 分钟观光飞行（日出 / 日落可选）'
+        },
+        intro: {
+          en: 'Imagine floating high above Vang Vieng in a hot air balloon, gently rising with the sun. As you glide through the sky, you’ll see breathtaking views of the landscape below — a peaceful journey perfect for a special outing with family or someone you love. Experience total freedom taking in the beauty of Laos from above and make lasting memories.',
+          fr: 'Imaginez flotter au-dessus de Vang Vieng en montgolfière, vous élevant doucement avec le soleil. En glissant dans le ciel, vous découvrirez des panoramas à couper le souffle — un voyage paisible idéal en famille ou en couple, pour ressentir une liberté totale et créer des souvenirs inoubliables au Laos.',
+          de: 'Stellen Sie sich vor, wie Sie im Heißluftballon sanft mit der Sonne über Vang Vieng aufsteigen und atemberaubende Ausblicke auf die Landschaft genießen. Diese ruhige Fahrt ist perfekt für einen besonderen Ausflug mit Familie oder Liebsten — ein Gefühl völliger Freiheit und unvergessliche Erinnerungen über Laos.',
+          hi: 'कल्पना कीजिए कि आप हॉट एयर बैलून में सूरज के साथ वांग विएंग के ऊपर धीरे-धीरे उड़ रहे हैं और नीचे के अद्भुत नज़ारे देख रहे हैं। परिवार या अपने खास के साथ यह शांत यात्रा पूर्ण स्वतंत्रता का अहसास और लाओस की अविस्मरणीय यादें देती है।',
+          ru: 'Представьте, как вы плавно поднимаетесь на воздушном шаре над Ванг Вьенгом вместе с солнцем, любуясь захватывающими пейзажами внизу. Это спокойное путешествие идеально подходит для семьи или близкого человека и дарит чувство полной свободы и незабываемые воспоминания о Лаосе.',
+          zh: '想象一下乘着热气球漂浮在万荣高空，迎着朝阳缓缓升起，脚下壮丽山水尽收眼底。这段宁静的空中之旅非常适合与家人或挚爱共度特别时光，带给您彻底自由的云端体验与难忘的老挝回忆。'
+        },
+        secTitles: {
+          h1: { en: 'What to Expect', fr: 'À quoi s’attendre', de: 'Was Sie erwartet', hi: 'यात्रा में क्या उम्मीद करें', ru: 'Что вас ждёт', zh: '行程体验（What to Expect）' },
+          h2: { en: 'What Is Included', fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What Is Included）' },
+          h3: { en: 'What to Bring & Good to Know', fr: 'À emporter & Bon à savoir', de: 'Was Sie mitbringen sollten', hi: 'क्या साथ लाएँ', ru: 'Что взять с собой', zh: '建议携带与须知（What to Bring）' }
+        },
+        hi: {
+          en: [
+            'Your experience begins with a scenic drive to our launch site, where you’ll witness the balloon inflation before dawn breaks or as the sun rises or sets.',
+            'After a comprehensive safety briefing, you’ll ascend smoothly into the sky for a serene flight over Vang Vieng’s picturesque karst landscapes.',
+            'The flight typically lasts about 25–30 minutes (half an hour), offering breathtaking views and unforgettable memories.',
+            'Special accommodations can be arranged for celebrations or private group bookings — just mention it when booking.'
+          ],
+          fr: [
+            'Votre journée débute par un trajet panoramique jusqu’au site de lancement, où vous assisterez au gonflage du ballon avant l’aube ou au coucher du soleil.',
+            'Après un briefing sécurité complet, vous vous élèverez en douceur pour un vol paisible au-dessus des paysages karstiques de Vang Vieng.',
+            'Le vol dure généralement 25 à 30 minutes (environ une demi-heure), offrant des vues spectaculaires et des souvenirs inoubliables.',
+            'Des arrangements spéciaux sont possibles pour les célébrations ou les réservations de groupe.'
+          ],
+          de: [
+            'Ihr Erlebnis beginnt mit einer malerischen Fahrt zum Startplatz, wo Sie das Aufrüsten und Befüllen des Ballons vor Sonnenaufgang oder zum Sonnenuntergang hautnah miterleben.',
+            'Nach einer gründlichen Sicherheitseinweisung steigen Sie sanft in den Himmel auf und gleiten ruhig über die Karstlandschaft von Vang Vieng.',
+            'Der Flug dauert in der Regel etwa 25–30 Minuten (ca. eine halbe Stunde) voller atemberaubender Ausblicke.',
+            'Für besondere Anlässe, Feiern oder Gruppenbuchungen organisieren wir gerne individuelle Arrangements.'
+          ],
+          hi: [
+            'आपकी यात्रा लॉन्च साइट तक की सुंदर ड्राइव से शुरू होती है, जहाँ आप भोर से पहले या सूर्योदय/सूर्यास्त के समय बैलून को हवा भरते हुए देख सकते हैं।',
+            'सुरक्षा ब्रीफिंग के बाद आप वांग विएंग के मनोरम पहाड़ों और नदियों के ऊपर शांत उड़ान के लिए आसमान में ऊपर उठेंगे।',
+            'उड़ान सामान्यतः लगभग 25–30 मिनट (आधा घंटा) चलती है, जो अद्भुत दृश्य और यादगार अनुभव देती है।',
+            'खास जश्न या ग्रुप बुकिंग के लिए विशेष व्यवस्था उपलब्ध है।'
+          ],
+          ru: [
+            'Поездка начинается с живописного трансфера на стартовую площадку, где вы увидите наполнение шара перед рассветом или на закате.',
+            'После подробного инструктажа по безопасности вы плавно подниметесь в небо над живописными карстовыми горами Ванг Вьенга.',
+            'Полёт обычно длится около 25–30 минут (полчаса), даря потрясающие виды и незабываемые эмоции.',
+            'Доступны особые условия для праздников и групповых бронирований — просто укажите это при заказе.'
+          ],
+          zh: [
+            '行程从沿风景路线乘车前往起飞场地开始，您将在黎明前或日出/日落时分亲眼见证热气球充气起竖的壮观时刻。',
+            '完成全面安全讲解后缓缓升空，在如画的万荣喀斯特山水上空享受宁静平缓的云端漂浮。',
+            '整个飞行通常持续约 25–30 分钟（约半小时），为您带来令人惊叹的高空视野与难忘回忆。',
+            '支持纪念日庆典或团队包场专属安排，如需定制可在预订时一并备注。'
+          ]
+        },
+        inc: {
+          en: [
+            'A 25–30-minute scenic tour flight over Vang Vieng',
+            'An experienced, licensed pilot with your safety in mind',
+            'Comprehensive safety briefings & all necessary flight and safety equipment',
+            'Pick-up & drop-off transfer to and from all hotels and lodging around the adventure area',
+            'Traditional post-flight celebration photo'
+          ],
+          fr: [
+            'Vol touristique panoramique de 25 à 30 minutes au-dessus de Vang Vieng',
+            'Pilote expérimenté veillant en permanence à votre sécurité',
+            'Briefing sécurité complet et tout l’équipement de vol et de sécurité requis',
+            'Transfert aller-retour depuis tous les hôtels et hébergements autour de la zone d’activité',
+            'Photo souvenir traditionnelle après l’atterrissage'
+          ],
+          de: [
+            '25–30-minütiger Panoramarundflug über Vang Vieng',
+            'Erfahrener Pilot mit höchstem Fokus auf Ihre Sicherheit',
+            'Umfassende Sicherheitseinweisung sowie sämtliche Flug- und Sicherheitsausrüstung',
+            'Abholung & Rücktransfer von/zu allen Hotels und Unterkünften rund um das Fluggebiet',
+            'Traditionelles Erinnerungsfoto nach der Landung'
+          ],
+          hi: [
+            'वांग विएंग क्षेत्र की 25–30 मिनट की दर्शनीय उड़ान',
+            'आपकी सुरक्षा का ध्यान रखने वाले अनुभवी पायलट',
+            'संपूर्ण सुरक्षा ब्रीफिंग और सभी आवश्यक उड़ान व सुरक्षा उपकरण',
+            'गतिविधि क्षेत्र के आसपास के सभी होटलों और लॉज से पिक-अप व ड्रॉप-ऑफ ट्रांसफर',
+            'उड़ान के बाद पारंपरिक यादगार फोटो'
+          ],
+          ru: [
+            'Обзорный полёт над Ванг Вьенгом продолжительностью 25–30 минут',
+            'Опытный пилот, для которого ваша безопасность на первом месте',
+            'Подробный инструктаж и всё необходимое лётное и защитное оборудование',
+            'Трансфер от и до всех отелей и гостевых домов в районе проведения полётов',
+            'Традиционное памятное фото после полёта'
+          ],
+          zh: [
+            '25–30 分钟万荣全景空中观光飞行',
+            '将您的安全放在首位的资深经验飞行员',
+            '全面的安全讲解与全套必要飞行及安全设备',
+            '活动周边所有酒店及民宿的往返接送服务',
+            '飞行落地后的传统留念合影'
+          ]
+        },
+        note: {
+          en: [
+            'Dress in comfortable layers suitable for cooler morning air; closed-toe shoes or shoes with secure straps are a must',
+            'Bring your phone & camera for aerial shots (please take care of your personal belongings)',
+            'Bring sunscreen, sunglasses, and an adventurous spirit!',
+            'Accurate passenger weight (kg) is required for safe flight balance'
+          ],
+          fr: [
+            'Portez des vêtements confortables en couches pour l’air frais du matin ; chaussures fermées ou à brides obligatoires',
+            'Apportez téléphone et appareil photo pour vos vues aériennes (veillez à vos effets personnels)',
+            'Pensez à la crème solaire, aux lunettes de soleil et à votre esprit d’aventure !',
+            'Le poids exact de chaque passager (kg) est requis pour l’équilibre du vol'
+          ],
+          de: [
+            'Tragen Sie bequeme Kleidung im Zwiebellook für kühle Morgenluft; geschlossene Schuhe oder Schuhe mit festen Riemen sind Pflicht',
+            'Bringen Sie Smartphone & Kamera für Luftaufnahmen mit (bitte achten Sie auf Ihre persönlichen Gegenstände)',
+            'Sonnencreme, Sonnenbrille und Abenteuerlust nicht vergessen!',
+            'Genaues Körpergewicht (kg) jedes Passagiers für sichere Flugbalance erforderlich'
+          ],
+          hi: [
+            'सुबह की ठंडी हवा के लिए आरामदायक लेयर वाले कपड़े पहनें; बंद पंजे वाले जूते या स्ट्रैप वाले मजबूत जूते अनिवार्य हैं',
+            'शानदार हवाई तस्वीरों के लिए अपना फोन और कैमरा लाएँ (कृपया अपने सामान का ध्यान रखें)',
+            'सनस्क्रीन, धूप का चश्मा और रोमांच का जज़्बा साथ लाएँ!',
+            'सुरक्षित उड़ान संतुलन के लिए प्रत्येक यात्री का सही वजन (kg) आवश्यक है'
+          ],
+          ru: [
+            'Одевайтесь удобно и многослойно для прохладного утреннего воздуха; обязательна закрытая обувь или обувь с ремешками',
+            'Возьмите телефон и камеру для потрясающих кадров с воздуха (берегите личные вещи)',
+            'Не забудьте солнцезащитный крем, очки и дух приключений!',
+            'Для безопасной балансировки требуется точный вес каждого пассажира (кг)'
+          ],
+          zh: [
+            '请穿着适合清晨凉爽空气的舒适分层衣物，务必穿包头鞋或带绑带的稳固鞋子',
+            '带上手机与相机捕捉震撼航拍大片（请妥善照看好个人随身物品）',
+            '建议携带防晒霜、墨镜，以及一颗爱冒险的心！',
+            '需如实提供每位乘客体重（kg）用于安全飞行配载'
+          ]
+        }
+      }
+    },
+    {
+      id: 'paramotor',
+      requiresWeight: true,
+      img: 'assets/paramotor_trike_sunrise.jpg',
+      pos: 'center 42%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/paramotor_trike_sunrise.jpg',
+          pos: 'center 42%',
+          label: { en: 'Flight Photo', fr: 'Photo du vol', de: 'Flugfoto', hi: 'उड़ान फोटो', ru: 'Фото полёта', zh: '飞行实拍图' }
+        },
+        {
+          type: 'video',
+          src: 'assets/paramotor_viewpoint.mp4',
+          poster: 'assets/balloon_golden_mist.jpg',
+          label: { en: '🎬 Viewpoint Flyby (14s)', fr: '🎬 Survol belvédère (14s)', de: '🎬 Aussichtspunkt-Flug (14s)', hi: '🎬 व्यूपॉइंट उड़ान (14s)', ru: '🎬 Пролёт над вершиной (14с)', zh: '🎬 掠过观景台视频 (14秒)' }
+        },
+        {
+          type: 'video',
+          src: 'assets/paramotor_takeoff.mp4',
+          poster: 'assets/paramotor_trike_sunrise.jpg',
+          label: { en: '🎬 Sunrise Takeoff (33s)', fr: '🎬 Décollage lever du soleil (33s)', de: '🎬 Sonnenaufgang-Start (33s)', hi: '🎬 सूर्योदय टेकऑफ़ (33s)', ru: '🎬 Взлёт на рассвете (33с)', zh: '🎬 日出起飞视频 (33秒)' }
+        }
+      ],
+      flatPrice: 119,
+      badge: {
+        en: '15 Mins Tandem · 🎬 2 Videos',
+        fr: 'Vol 15 min · 🎬 2 Vidéos',
+        de: '15 Min. Flug · 🎬 2 Videos',
+        hi: '15 मिनट उड़ान · 🎬 2 वीडियो',
+        ru: 'Полёт 15 мин · 🎬 2 Видео',
+        zh: '15 分钟带飞 · 🎬 含2段实拍视频'
+      },
+      name: {
+        en: 'Paramotor Vang Vieng',
+        fr: 'Paramoteur Vang Vieng',
+        de: 'Paramotor Vang Vieng',
+        hi: 'पैरामोटर वांग विएंग',
+        ru: 'Парамотор Ванг Вьенг',
+        zh: '万荣动力伞'
+      },
+      desc: {
+        en: 'Soar above the ordinary on a 900cc trike paramotor with unobstructed front-seat views over Vang Vieng. No experience needed — happy guests & top reviews.',
+        fr: 'Volez au-dessus de l’ordinaire sur un chariot paramoteur 900cc avec vue dégagée à l’avant. Aucune expérience requise — avis excellents.',
+        de: 'Schweben Sie auf einem 900cc-Trike-Paramotor mit freier Sicht vom Vordersitz über Vang Vieng. Keine Erfahrung nötig — bestens bewertet.',
+        hi: '900cc ट्राइक पैरामोटर की फ्रंट सीट से वांग विएंग के अद्भुत नज़ारों के ऊपर उड़ें। किसी अनुभव की आवश्यकता नहीं — खुश यात्रियों की शीर्ष रेटिंग।',
+        ru: 'Взмойте над обыденностью на 900cc трайк-парамоторе с панорамным передним сиденьем. Опыт не нужен — отличные отзывы гостей.',
+        zh: '稳坐 900cc 动力三轮飞行器前排，零经验也能像飞鸟一样翱翔万荣高空（游客高分好评，含酒店接送）。'
+      },
+      tierLabels: {
+        en: ['15 Mins Flight', '900cc Trike', 'Hotel Transfer'],
+        fr: ['Vol 15 min', 'Chariot 900cc', 'Transfert inclus'],
+        de: ['15 Min. Flug', '900cc Trike', 'Hoteltransfer'],
+        hi: ['15 मिनट उड़ान', '900cc ट्राइक', 'होटल ट्रांसफर'],
+        ru: ['Полёт 15 мин', 'Трайк 900cc', 'Трансфер из отеля'],
+        zh: ['约15分钟航程', '900cc动力三轮', '含酒店接送']
+      },
+      fromTxt: {
+        en: '$119 / pax',
+        fr: '119$ / pers.',
+        de: '119$ / Pers.',
+        hi: '$119 / व्यक्ति',
+        ru: '$119 / чел.',
+        zh: '$119 / 位'
+      },
+      amSub: {
+        en: '06:00 AM Morning Flight',
+        fr: '06h00 Vol matinal',
+        de: '06:00 Uhr Morgenflug',
+        hi: 'सुबह 06:00 की उड़ान',
+        ru: '06:00 Утренний вылет',
+        zh: '06:00 早场飞行接送'
+      },
+      pmSub: {
+        en: '16:15 PM Sunset Flight',
+        fr: '16h15 Vol coucher du soleil',
+        de: '16:15 Uhr Sonnenuntergang',
+        hi: 'शाम 16:15 सूर्यास्त उड़ान',
+        ru: '16:15 Закатный вылет',
+        zh: '16:15 夕阳晚场接送'
+      },
+      details: {
+        duration: {
+          en: '15 Minutes Powered Trike Flight',
+          fr: '15 minutes de vol en chariot motorisé',
+          de: '15 Minuten Motor-Trike-Flug',
+          hi: '15 मिनट की पैरामोटर ट्राइक उड़ान',
+          ru: '15 минут полёта на трайке',
+          zh: '15 分钟动力三轮飞行'
+        },
+        intro: {
+          en: 'Soar above the ordinary with amazing Paramotor Vang Vieng! Glide like a bird and enjoy a perfect mix of excitement and serenity, whether you choose a peaceful sunrise flight or a daytime adventure. No experience? No problem — anyone can join in! Backed by top-rated reviews from happy customers.',
+          fr: 'Volez au-dessus de l’ordinaire avec notre paramoteur à Vang Vieng ! Planez comme un oiseau entre frissons et sérénité, au lever du soleil ou en journée. Aucune expérience ? Aucun problème — tout le monde peut voler ! Plébiscité par des clients satisfaits.',
+          de: 'Erheben Sie sich über das Gewöhnliche mit Paramotor Vang Vieng! Gleiten Sie wie ein Vogel in perfekter Mischung aus Nervenkitzel und Ruhe — ob beim friedlichen Sonnenaufgangsflug oder Tagesabenteuer. Keine Erfahrung nötig! Bewertet von begeisterten Gästen.',
+          hi: 'वांग विएंग पैरामोटर के साथ असाधारण रोमांच का अनुभव करें! पक्षी की तरह आसमान में उड़ें — चाहे शांत सूर्योदय की उड़ान हो या दिन का रोमांच। कोई अनुभव नहीं? कोई बात नहीं — कोई भी शामिल हो सकता है! खुश ग्राहकों की शीर्ष रेटिंग के साथ।',
+          ru: 'Поднимитесь над обыденностью с потрясающим парамотором в Ванг Вьенге! Парите как птица, наслаждаясь идеальным сочетанием драйва и спокойствия на рассвете или днём. Нет опыта? Не проблема — лететь может каждый! Высокие оценки и восторженные отзывы гостей.',
+          zh: '乘着震撼的万荣动力伞，翱翔于非凡之上！像飞鸟一样滑翔天际，无论宁静日出还是白日探险，都能收获刺激与宁静的完美融合。零经验？完全没关系，人人都能轻松参与！凭借众多满意游客的高分口碑，为您带来终生难忘的老挝高空视角。'
+        },
+        secTitles: {
+          h1: { en: 'What Is Paramotor Vang Vieng?', fr: 'Qu’est-ce que le Paramoteur à Vang Vieng ?', de: 'Was ist Paramotor Vang Vieng?', hi: 'वांग विएंग पैरामोटर क्या है?', ru: 'Что такое парамотор в Ванг Вьенге?', zh: '什么是万荣动力伞？（What Is Paramotor）' },
+          h2: { en: 'What Is Included', fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What Is Included）' },
+          h3: { en: 'Good to Know', fr: 'Bon à savoir', de: 'Gut zu wissen', hi: 'जानने योग्य बातें', ru: 'Полезно знать', zh: '行前须知（Good to Know）' }
+        },
+        hi: {
+          en: [
+            'Combines the peaceful thrill of paragliding with the smooth power and control of a motorized flight.',
+            'Fly comfortably on a wheeled trike equipped with a powerful 900cc engine — no running or jumping required.',
+            'Seated right in the front seat for an unparalleled, completely unobstructed aerial view of Vang Vieng’s karst peaks, Nam Song River & viewpoints.',
+            'The paraglider wing lets you glide gracefully while the engine provides effortless thrust for a smooth, exciting, and unforgettable journey.'
+          ],
+          fr: [
+            'Combine la sensation paisible du parapente avec la puissance et la maîtrise d’un vol motorisé.',
+            'Volez confortablement à bord d’un chariot à roues doté d’un puissant moteur 900cc — sans courir ni sauter.',
+            'Installé à l’avant, vous profitez d’une vue panoramique totalement dégagée sur les pics karstiques et la rivière Nam Song.',
+            'L’aile vous fait planer avec grâce tandis que le moteur assure une poussée fluide pour une aventure excitante et inoubliable.'
+          ],
+          de: [
+            'Vereint das friedliche Gleiten des Gleitschirmfliegens mit der Kraft und Kontrolle eines Motorflugs.',
+            'Fliegen Sie bequem in einem Trike mit starkem 900cc-Motor — ganz ohne Rennen oder Springen.',
+            'Auf dem Vordersitz genießen Sie eine völlig freie, unvergleichliche Aussicht auf die Karstberge und Täler von Vang Vieng.',
+            'Der Gleitschirm lässt Sie sanft schweben, während der Motor für mühelosen Schub und ein ruhiges, aufregendes Erlebnis sorgt.'
+          ],
+          hi: [
+            'पैराग्लाइडिंग के शांत रोमांच और मोटराइज्ड उड़ान की शक्ति व नियंत्रण का बेहतरीन संगम।',
+            'शक्तिशाली 900cc इंजन वाले पहिएदार ट्राइक पर आरामदायक उड़ान — दौड़ने या कूदने की कोई ज़रूरत नहीं।',
+            'फ्रंट सीट पर बैठकर वांग विएंग की चट्टानों, नदियों और घाटियों का बिल्कुल साफ और अद्वितीय हवाई दृश्य देखें।',
+            'पैराग्लाइडर विंग सहज ग्लाइडिंग देता है और इंजन स्थिर गति प्रदान करता है, जिससे उड़ान बेहद सुगम और यादगार बनती है।'
+          ],
+          ru: [
+            'Сочетает спокойствие парапланеризма с мощностью и управляемостью моторного полёта.',
+            'Комфортный полёт на колёсном трайке с мощным двигателем 900cc — бежать или прыгать при взлёте не нужно.',
+            'Вы сидите прямо в переднем кресле, получая ничем не закрытый панорамный вид на карстовые скалы и смотровые площадки Ванг Вьенга.',
+            'Крыло позволяет грациозно парить, а двигатель обеспечивает плавную тягу для захватывающего и безопасного путешествия.'
+          ],
+          zh: [
+            '融合了滑翔伞的静谧飘浮感与机动飞行的强劲动力与稳健掌控，让您尽享两全其美的云端体验。',
+            '乘坐配备强劲 900cc 引擎的轮式动力三轮飞行器（Trike）平稳起降，无需跑步或起跳。',
+            '稳坐正前排舒适座椅，视野 100% 毫无遮挡，尽览万荣喀斯特绝壁、南松河与山顶观景台。',
+            '滑翔伞翼带您在空中优雅滑翔，引擎提供源源不断的平稳推力，全程顺滑、刺激、终生难忘。'
+          ]
+        },
+        inc: {
+          en: [
+            '15-minute tandem flight with a certified experienced pilot on a 900cc trike',
+            'Full safety briefing, helmet, harness & protective flight gear',
+            'Free round-trip hotel pickup & drop-off in Vang Vieng'
+          ],
+          fr: [
+            'Vol tandem de 15 minutes avec pilote certifié expérimenté sur chariot 900cc',
+            'Briefing sécurité complet, casque, harnais et équipement de vol',
+            'Transfert aller-retour gratuit depuis votre hôtel à Vang Vieng'
+          ],
+          de: [
+            '15-minütiger Tandemflug mit erfahrenem, zertifiziertem Piloten im 900cc-Trike',
+            'Sicherheitsbriefing, Helm, Gurtzeug und komplette Schutzausrüstung',
+            'Kostenloser Hin- und Rücktransfer ab Ihrem Hotel in Vang Vieng'
+          ],
+          hi: [
+            '900cc ट्राइक पर प्रमाणित अनुभवी पायलट के साथ 15 मिनट की टैंडम उड़ान',
+            'संपूर्ण सुरक्षा ब्रीफिंग, हेलमेट, हार्नेस और सुरक्षा उड़ान गियर',
+            'वांग विएंग में आपके होटल से मुफ्त राउंड-ट्रिप पिकअप और ड्रॉप-ऑफ'
+          ],
+          ru: [
+            '15-минутный тандем-полёт с сертифицированным пилотом на трайке 900cc',
+            'Подробный инструктаж, шлем, подвесная система и защитное снаряжение',
+            'Бесплатный трансфер туда и обратно от вашего отеля в Ванг Вьенге'
+          ],
+          zh: [
+            '15 分钟持证资深飞行员 900cc 动力三轮双人带飞',
+            '全面安全讲解、航空头盔、安全背带及全套防护装备',
+            '万荣市区酒店免费往返专车接送'
+          ]
+        },
+        note: {
+          en: [
+            'No prior flying experience needed — bring comfortable closed-toe shoes & your sense of adventure!',
+            'Accurate passenger weight (kg) is required for safe pilot & wing matching',
+            'Action camera (GoPro / 360°) photo & video add-on available on site'
+          ],
+          fr: [
+            'Aucune expérience requise — portez des chaussures fermées confortables et apportez votre esprit d’aventure !',
+            'Le poids exact de chaque passager (kg) est requis pour le choix du pilote et de l’aile',
+            'Option photo/vidéo GoPro ou 360° disponible sur place'
+          ],
+          de: [
+            'Keine Flugerfahrung nötig — tragen Sie geschlossene, bequeme Schuhe und bringen Sie Abenteuerlust mit!',
+            'Passagiergewicht (kg) ist für die sichere Zuteilung von Pilot & Schirm erforderlich',
+            'GoPro / 360°-Foto- & Video-Paket vor Ort optional buchbar'
+          ],
+          hi: [
+            'किसी पूर्व अनुभव की आवश्यकता नहीं — आरामदायक बंद जूते पहनें और रोमांच का जज़्बा साथ लाएँ!',
+            'पायलट और विंग के सुरक्षित चयन के लिए यात्री का सही वजन (kg) आवश्यक है',
+            'साइट पर GoPro / 360° फोटो और वीडियो विकल्प उपलब्ध है'
+          ],
+          ru: [
+            'Опыт полётов не требуется — наденьте удобную закрытую обувь и возьмите с собой жажду приключений!',
+            'Точный вес пассажира (кг) необходим для подбора пилота и крыла',
+            'На месте доступна опция фото/видеосъёмки на GoPro / 360°'
+          ],
+          zh: [
+            '无需任何飞行经验——穿舒适包头鞋、带上一颗爱冒险的心即可起飞！',
+            '需如实填写每位乘客体重（kg）用于安全匹配飞行员与伞翼',
+            '现场可选配运动相机 / 360° 全景拍摄服务'
+          ]
+        }
+      }
+    },
+    {
+      id: 'kayaking',
+      img: 'assets/real_kayaking_hd.jpg',
+      pos: 'center 62%',
+      media: [
+        {
+          type: 'img',
+          src: 'assets/real_kayaking_hd.jpg',
+          pos: 'center 62%',
+          label: { en: 'Nam Song River Kayaking', fr: 'Kayak sur la rivière Nam Song', de: 'Kajakfahren auf dem Nam Song', hi: 'नाम सोंग नदी कयाकिंग', ru: 'Каякинг по реке Нам Сонг', zh: '南松河 10 公里皮划艇' }
+        }
+      ],
+      tiers: [{ min: 4, price: 20 }, { min: 2, price: 30 }, { min: 1, price: 55 }],
+      badge: {
+        en: '10 KM · ~2 Hrs Kayaking',
+        fr: '10 KM · ~2h de Kayak',
+        de: '10 KM · ~2 Std. Kajak',
+        hi: '10 KM · ~2 घंटे कयाकिंग',
+        ru: '10 КМ · ~2 часа сплава',
+        zh: '10 公里 · 划行约 2 小时'
+      },
+      name: {
+        en: '10 KM Kayaking Adventure',
+        fr: 'Aventure Kayak 10 KM',
+        de: '10 KM Kajak-Abenteuer',
+        hi: '10 KM कयाकिंग एडवेंचर',
+        ru: 'Каякинг-приключение 10 КМ',
+        zh: '南松河 10 公里皮划艇探险'
+      },
+      desc: {
+        en: 'Explore nature along the scenic Nam Song River (~2 hrs kayaking). Departures every hour from 9:00 AM, full gear & hotel pickup included!',
+        fr: 'Explorez la rivière Nam Song en kayak (~2h de descente). Départs toutes les heures dès 9h00, équipement complet et transfert inclus !',
+        de: 'Entdecken Sie den Nam Song Fluss bei einer ~2-stündigen Kajaktour. Abfahrt stündlich ab 9:00 Uhr, Ausrüstung & Hotelabholung inklusive!',
+        hi: 'नाम सोंग नदी पर लगभग 2 घंटे की प्राकृतिक कयाकिंग यात्रा। सुबह 9:00 से हर घंटे प्रस्थान, पूरा गियर और होटल पिकअप शामिल!',
+        ru: 'Сплав по живописной реке Нам Сонг (~2 часа). Выезды каждый час с 9:00 утра, всё снаряжение и трансфер из отеля включены!',
+        zh: '泛舟翡翠南松河 10 公里（划行约 2 小时），上午 9:00 起每小时发团，含酒店接送、全套装备及防水袋！'
+      },
+      tierLabels: {
+        en: ['1 Pax: $55', '2–3 Pax: $30/pp', '4+ Pax: $20/pp'],
+        fr: ['1 pers.: 55$', '2–3 pers.: 30$/p.', '4+ pers.: 20$/p.'],
+        de: ['1 Pers.: 55$', '2–3 Pers.: 30$/P.', '4+ Pers.: 20$/P.'],
+        hi: ['1 व्यक्ति: $55', '2–3: $30/व्यक्ति', '4+: $20/व्यक्ति'],
+        ru: ['1 чел.: $55', '2–3 чел.: $30/чел.', '4+ чел.: $20/чел.'],
+        zh: ['1人: $55', '2–3人: $30/位', '4人+: $20/位']
+      },
+      fromTxt: {
+        en: 'From $20 / pax',
+        fr: 'Dès 20$ / pers.',
+        de: 'Ab 20$ / Pers.',
+        hi: '$20 / व्यक्ति से',
+        ru: 'От $20 / чел.',
+        zh: '低至 $20 / 位起'
+      },
+      amSub: {
+        en: 'Hourly from 09:00 AM',
+        fr: 'Toutes les heures dès 09h00',
+        de: 'Stündlich ab 09:00 Uhr',
+        hi: 'सुबह 09:00 से हर घंटे',
+        ru: 'Каждый час с 09:00',
+        zh: '09:00 起每小时发团'
+      },
+      pmSub: {
+        en: 'Afternoon Hourly Departures',
+        fr: 'Départs toutes les heures (après-midi)',
+        de: 'Stündliche Abfahrten am Nachmittag',
+        hi: 'दोपहर में हर घंटे प्रस्थान',
+        ru: 'Дневные выезды каждый час',
+        zh: '下午每小时均可发团'
+      },
+      details: {
+        duration: {
+          en: '10 KM · ~2 Hrs Kayaking · Departures Every Hour from 9:00 AM',
+          fr: '10 KM · ~2h de Kayak · Départs toutes les heures dès 9h00',
+          de: '10 KM · ~2 Std. Kajak · Abfahrt stündlich ab 9:00 Uhr',
+          hi: '10 KM · ~2 घंटे कयाकिंग · सुबह 9:00 से हर घंटे प्रस्थान',
+          ru: '10 КМ · ~2 часа сплава · Выезды каждый час с 9:00',
+          zh: '10 公里 · 划行约 2 小时 · 上午 9:00 起每小时发团'
+        },
+        intro: {
+          en: 'Explore Nature – Enjoy the Journey! Discover the beauty of the Nam Song River with Arthur Travel in Vang Vieng, Laos. Departures run every hour starting at 9:00 AM, with approximately 2 hours of scenic downstream kayaking finishing right in Vang Vieng town.',
+          fr: 'Explorez la nature et profitez du voyage ! Découvrez la beauté de la rivière Nam Song avec Arthur Travel à Vang Vieng. Départs toutes les heures dès 9h00 pour environ 2 heures de descente panoramique jusqu’au centre de Vang Vieng.',
+          de: 'Natur erleben – die Fahrt genießen! Entdecken Sie die Schönheit des Nam Song Flusses mit Arthur Travel in Vang Vieng. Stündliche Abfahrten ab 9:00 Uhr mit rund 2 Stunden Paddelzeit bis direkt in die Stadt Vang Vieng.',
+          hi: 'प्रकृति को जानें – यात्रा का आनंद लें! Arthur Travel के साथ वांग विएंग में नाम सोंग नदी की सुंदरता देखें। सुबह 9:00 बजे से हर घंटे प्रस्थान और लगभग 2 घंटे की शानदार कयाकिंग सीधे वांग विएंग शहर तक।',
+          ru: 'Откройте природу и насладитесь путешествием! Исследуйте красоту реки Нам Сонг вместе с Arthur Travel в Ванг Вьенге. Выезды каждый час с 9:00 утра — около 2 часов живописного сплава прямо до города Ванг Вьенг.',
+          zh: '探索自然，享受旅程！与 Arthur Travel 一同领略老挝万荣南松河之美。每日上午 9:00 起每小时发团，约 2 小时顺流美景划行，直接抵达万荣镇中心结束。'
+        },
+        secTitles: {
+          h1: { en: 'Tour Program (4 Steps)', fr: 'Programme de l’Excursion (4 Étapes)', de: 'Tourprogramm (4 Schritte)', hi: 'टूर कार्यक्रम (4 चरण)', ru: 'Программа Тура (4 Этапа)', zh: '行程安排（Tour Program · 4 步）' },
+          h2: { en: "What's Included", fr: 'Ce qui est inclus', de: 'Inklusive Leistungen', hi: 'क्या शामिल है', ru: 'Что включено', zh: '费用包含（What’s Included）' },
+          h3: { en: 'Good to Know & Group Rates', fr: 'Bon à savoir & Tarifs de groupe', de: 'Gut zu wissen & Gruppenpreise', hi: 'जानने योग्य बातें और ग्रुप कीमतें', ru: 'Полезно знать и тарифы', zh: '行前须知与阶梯价格' }
+        },
+        hi: {
+          en: [
+            '1. Hotel Pickup: Direct pickup from your hotel or accommodation, followed by a ~45-minute vehicle transfer to the kayaking starting point.',
+            '2. Safety Briefing & Instructions: Professional guides explain the route, teach basic kayaking techniques, hand out complete gear (kayak, paddle, life jacket) & cover safety instructions.',
+            '3. 10 KM Kayaking Adventure: Paddle along the scenic Nam Song River enjoying stunning karst mountain views, fresh air, riverside landscapes, traditional village life, and locals fishing & catching crabs.',
+            '4. Arrival in Vang Vieng Town: Continue paddling downstream for approximately 2 hours, finishing directly in Vang Vieng town.'
+          ],
+          fr: [
+            '1. Prise en charge à l’hôtel : Transfert direct depuis votre hébergement (~45 minutes de trajet jusqu’au point de départ).',
+            '2. Briefing sécurité & initiation : Nos guides expliquent l’itinéraire, les techniques de base et fournissent l’équipement complet (kayak, pagaie, gilet de sauvetage).',
+            '3. Aventure Kayak 10 KM : Pagayez sur la Nam Song entre montagnes karstiques, paysages paisibles, vie traditionnelle des villages et pêcheurs locaux attrapant poissons et crabes.',
+            '4. Arrivée à Vang Vieng : Poursuivez la descente (~2 heures de kayak au total) jusqu’à votre arrivée directement dans la ville de Vang Vieng.'
+          ],
+          de: [
+            '1. Hotelabholung: Direkte Abholung von Ihrer Unterkunft und ca. 45-minütiger Transfer zum Kajak-Startpunkt.',
+            '2. Sicherheitsbriefing & Einweisung: Unsere Guides erklären Route und Grundtechniken, geben die komplette Ausrüstung aus (Kajak, Paddel, Schwimmweste) und geben wichtige Sicherheitshinweise.',
+            '3. 10 KM Kajak-Abenteuer: Paddeln Sie den Nam Song entlang mit herrlichem Bergblick, frischer Luft, ruhiger Flusslandschaft, traditionellem Dorfleben sowie einheimischen Fischern und Krabbenfängern.',
+            '4. Ankunft in Vang Vieng: Nach ca. 2 Stunden flussabwärts endet die Tour direkt in der Stadt Vang Vieng.'
+          ],
+          hi: [
+            '1. होटल पिकअप: आपके होटल से सीधी पिकअप और लगभग 45 मिनट की गाड़ी यात्रा से कयाकिंग स्टार्टिंग पॉइंट तक ट्रांसफर।',
+            '2. सुरक्षा ब्रीफिंग और प्रशिक्षण: हमारे पेशेवर गाइड रूट समझाते हैं, बेसिक कयाकिंग सिखाते हैं और पूरा सामान (कयाक, पैडल, लाइफ जैकेट) देते हैं।',
+            '3. 10 KM कयाकिंग एडवेंचर: नाम सोंग नदी पर सुंदर पहाड़ों, ताज़ी हवा, ग्रामीण जीवन और नदी किनारे मछली व केकड़े पकड़ते स्थानीय लोगों को देखते हुए आनंद लें।',
+            '4. वांग विएंग शहर में समाप्ति: लगभग 2 घंटे धारा के साथ कयाकिंग के बाद सीधे वांग विएंग शहर में टूर समाप्त होता है।'
+          ],
+          ru: [
+            '1. Трансфер из отеля: Забираем прямо из вашего отеля и везём на автомобиле около 45 минут до точки старта.',
+            '2. Инструктаж и обучение: Опытные гиды объяснят маршрут, покажут базовую технику гребли, выдадут полный комплект снаряжения (каяк, весло, спасжилет) и проведут инструктаж по безопасности.',
+            '3. 10 КМ сплава по Нам Сонг: Насладитесь горными пейзажами, свежим воздухом, традиционной жизнью деревень и местными жителями, ловящими рыбу и крабов вдоль реки.',
+            '4. Прибытие в Ванг Вьенг: Сплав длится около 2 часов и завершается прямо в центре города Ванг Вьенг.'
+          ],
+          zh: [
+            '1. 酒店接送：专车直接到您的酒店或民宿接人，乘车约 45 分钟抵达皮划艇下水起点。',
+            '2. 安全讲解与划船教学：专业向导讲解路线与基础划桨技巧，配齐皮划艇、船桨与救生衣，并进行出发前安全指导。',
+            '3. 开启 10 公里南松河探险：沿绝美南松河顺流欣赏喀斯特群山与田园风光，呼吸清新空气，近距离感受当地村落生活与河岸捕鱼捉蟹场景。',
+            '4. 抵达万荣镇结束：顺流划行约 2 小时后直接抵达万荣镇中心，轻松结束旅程。'
+          ]
+        },
+        inc: {
+          en: [
+            'Hotel pickup & vehicle transportation to the starting point (~45 mins)',
+            'Kayak, paddle & life jacket',
+            'Waterproof dry bag',
+            'Experienced local guide',
+            'Safety briefing & kayaking instructions'
+          ],
+          fr: [
+            'Prise en charge à l’hôtel et transport jusqu’au point de départ (~45 min)',
+            'Kayak, pagaie et gilet de sauvetage',
+            'Sac étanche (Waterproof bag)',
+            'Guide local expérimenté',
+            'Briefing de sécurité et instructions de kayak'
+          ],
+          de: [
+            'Hotelabholung & Transfer zum Startpunkt (ca. 45 Min.)',
+            'Kajak, Paddel & Schwimmweste',
+            'Wasserdichter Drybag (Waterproof bag)',
+            'Erfahrener lokaler Guide',
+            'Sicherheitsbriefing & Kajak-Einweisung'
+          ],
+          hi: [
+            'होटल पिकअप और स्टार्टिंग पॉइंट तक परिवहन (~45 मिनट)',
+            'कयाक, पैडल और लाइफ जैकेट',
+            'वाटरप्रूफ बैग (Waterproof bag)',
+            'अनुभवी स्थानीय गाइड',
+            'सुरक्षा ब्रीफिंग और कयाकिंग निर्देश'
+          ],
+          ru: [
+            'Трансфер из отеля и доставка к точке старта (~45 мин)',
+            'Каяк, весло и спасательный жилет',
+            'Водонепроницаемый мешок (Waterproof bag)',
+            'Опытный местный гид',
+            'Инструктаж по безопасности и обучение гребле'
+          ],
+          zh: [
+            '酒店上门接送及前往起点的专车交通（约 45 分钟）',
+            '皮划艇、船桨与救生衣',
+            '防水袋（Waterproof bag）',
+            '经验丰富的本地专业向导',
+            '出发前安全讲解与划船技巧教学'
+          ]
+        },
+        note: {
+          en: [
+            'Departures run every hour starting at 9:00 AM — mention your preferred hour when booking',
+            'Automatic group pricing: 1 Pax $55 · 2–3 Pax $30/person · 4+ Pax $20/person',
+            'Bring swimwear or quick-dry clothes, sandals/water shoes, and sunscreen'
+          ],
+          fr: [
+            'Départs toutes les heures dès 9h00 — indiquez l’heure souhaitée lors de la réservation',
+            'Tarif dégressif automatique : 1 pers. 55$ · 2–3 pers. 30$/pers. · 4+ pers. 20$/pers.',
+            'Prévoyez maillot de bain ou vêtements à séchage rapide, sandales et crème solaire'
+          ],
+          de: [
+            'Abfahrten stündlich ab 9:00 Uhr — gewünschte Uhrzeit einfach bei der Buchung angeben',
+            'Automatische Gruppenpreise: 1 Pers. 55$ · 2–3 Pers. 30$/Pers. · 4+ Pers. 20$/Pers.',
+            'Bitte Badekleidung oder schnell trocknende Kleidung, Wasserschuhe und Sonnencreme mitbringen'
+          ],
+          hi: [
+            'सुबह 9:00 बजे से हर घंटे प्रस्थान — बुकिंग में अपना पसंदीदा समय बताएं',
+            'ग्रुप छूट कीमतें: 1 व्यक्ति $55 · 2–3 व्यक्ति $30/व्यक्ति · 4+ $20/व्यक्ति',
+            'स्विमवियर या जल्दी सूखने वाले कपड़े, सैंडल और सनस्क्रीन साथ लाएं'
+          ],
+          ru: [
+            'Выезды каждый час с 9:00 утра — укажите удобный час при бронировании',
+            'Групповой тариф: 1 чел. $55 · 2–3 чел. $30/чел. · 4+ чел. $20/чел.',
+            'Возьмите купальник или быстросохнущую одежду, сандалии и солнцезащитный крем'
+          ],
+          zh: [
+            '每日上午 9:00 起每小时均有发团，预订时可备注心仪出发整点',
+            '人数越多单价越优惠：1人 $55 · 2–3人 $30/位 · 4人及以上 $20/位',
+            '建议穿着速干衣物或泳装、凉鞋/涉水鞋并做好防晒'
+          ]
+        }
+      }
+    }
+  ]
+};
+
+const UI = {
+  en: {
+    brandSub: 'Hot Air Balloon & Paramotor',
+    navCta: 'Book Now →',
+    heroPill: '✨ VANG VIENG LOCAL OPERATOR · DIRECT BOOKING',
+    heroH: 'Discover Beyond Boundaries in Vang Vieng',
+    heroP: 'Authentic Nam Song River kayaking, sunrise/sunset hot air balloons & scenic paramotor flights — instant confirmation directly with our local team.',
+    hb: ['✓ Operator Direct Pricing', '🚐 Hotel Pickup Included', '🎟️ Instant Booking Slip'],
+    heroCta: 'Check Prices & Book Now ↓',
+    secH: 'Curated Vang Vieng Experiences',
+    secSub: 'Real local photos · Instant group tier calculator · No hidden fees',
+    btnSelect: 'Book →',
+    btnDetails: 'Details',
+    detHighlights: 'Highlights & Explanations',
+    detIncluded: "What's Included",
+    detNotes: 'Good to Know',
+    detBook: 'Select This Tour & Calculate Price →',
+    tierHintAuto: 'Auto group tier pricing applied',
+    tierHintFlat: 'Standard per-person operator rate',
+    moreNote: '📌 More Vang Vieng activities (Caving, Blue Lagoon & Tubing) will be added here as the remaining catalog is finalized.',
+    bookH: 'Reserve & Instant Guest Confirmation',
+    step1: '1. Choose Guests, Date & Preferred Slot',
+    step2: '2. Passenger Details & Confirmation Slip',
+    lblPax: 'Number of Guests',
+    perPerson: 'person',
+    weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    lblAm: '☀️ Morning Slot',
+    lblPm: '🌅 Sunset / Afternoon',
+    lblTourSel: 'Selected Activity',
+    btnSwitch: '↑ Change',
+    lblName: 'Full Name',
+    lblHotel: 'Hotel / Guesthouse Pickup',
+    lblPhone: 'Your WhatsApp / Phone',
+    lblEmail: 'Guest Email',
+    emailPh: 'e.g. guest@example.com',
+    lblPickupMap: 'Pickup Google Maps Location (Optional)',
+    mapPh: 'Paste Google Maps link or tap GPS button',
+    btnGps: '📍 Use GPS',
+    btnGpsLoading: 'Locating...',
+    btnGpsDone: '✓ GPS Added',
+    mapHint: 'Leave blank to auto-create a Google Maps link from your hotel name.',
+    gpsErr: 'Could not access GPS. Please paste your Google Maps link or enter your hotel name above.',
+    lblPay: 'Preferred Payment Method',
+    payOpts: ['💵 Cash (Pay at Office 1 Day Prior)', '💳 Card at Office 1 Day Prior (Bank fee applies)', '🔗 Online Payment Link via Loca Pay'],
+    ppCash: '💵 Cash (1 Day Prior)',
+    ppCard: '💳 Card (Bank Fee)',
+    ppLoca: '🔗 Loca Pay Link ↗',
+    cardFeeNote: '⚠️ Pay Cash/Card at office 1 day prior (local card fee: Visa 3%, Mastercard 6%), or pay online via Loca Pay.',
+    weightH: '⚖️ Weight for Each Passenger (kg)',
+    weightSub: 'Required for Hot Air Balloon & Paramotor safety',
+    paxWeightLbl: 'Passenger',
+    weightPh: 'e.g. 65',
+    btnGen: '🎟️ Generate Booking Confirmation & Send',
+    rcBadge: '✓ GUEST BOOKING SLIP READY',
+    rcWa: '💬 Send Booking via WhatsApp',
+    rcEmail: '✉️ Email Copy',
+    hostH: 'Arthur Travel · Vang Vieng Office',
+    hostP: 'Vang Vieng, Laos · Direct WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel Map',
+    btnChat: '💬 Chat on WhatsApp',
+    grTop: 'EXCELLENT',
+    grSub: 'Read our verified Google reviews ↗',
+    travelH: '🚆 Arrival & Departure Info (Optional)',
+    lblArrMode: 'Arriving in Vang Vieng By',
+    arrOpts: ['Not specified', '🚆 By Train (Laos-China Railway)', '🚐 By Minivan / Bus', '🚗 Private Car / Already in Vang Vieng'],
+    lblDepInfo: 'Departure Date / Method',
+    depPh: 'e.g. Dec 19, 14:00 Train',
+    lblTrainNo: 'Train Number',
+    trainNoPh: 'e.g. C82 / K12',
+    lblTrainTime: 'Train Arrival Date & Time',
+    trainTimePh: 'e.g. Dec 17, 10:30 AM',
+    termsPre: 'I have read and agree to the',
+    termsLink: 'Terms & Conditions',
+    termsSum: 'Book with Confidence: free reschedule or full refund if cancelled due to weather/safety before start (transport already provided is non-refundable).',
+    termsErr: '⚠️ Please review and tick the Terms & Conditions box before generating your booking.',
+    tmTitle: 'Terms & Conditions · Arthur Travel',
+    tmSub: 'Please read carefully before completing your booking',
+    tmAgreeBtn: '✓ I Have Read & Agree to These Terms',
+    namePh: 'e.g. Alex Chen',
+    hotelPh: 'e.g. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Domain reserved: arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: 'Book with Confidence (Weather & Safety)', items: [
+        'If cancelled before start due to unsafe weather, safety, or operational issues, we offer a free reschedule — or a full refund if rescheduling is not suitable.',
+        'Transportation services already provided are non-refundable.',
+        'Paying or participating with Arthur Travel confirms your agreement to these terms.'
+      ]},
+      { h: '1. Booking, Payment & Flight Safety', items: [
+        '1.1 Book Early: Balloon & paramotor depend on weather and wind — book early in your stay for reschedule flexibility.',
+        '1.2 Payment: Cash or card at Arthur Travel office 1 day prior (bank fee applies for card), or online via Loca Pay.',
+        '1.3 Weight: Accurate passenger weight (kg) is required for balloon & paramotor safety.'
+      ]}
+    ]
+  },
+  fr: {
+    brandSub: 'Montgolfière & Paramoteur',
+    navCta: 'Réserver →',
+    heroPill: '✨ OPÉRATEUR LOCAL VANG VIENG · RÉSERVATION DIRECTE',
+    heroH: 'Explorez Vang Vieng sans limites',
+    heroP: 'Kayak sur la Nam Song, montgolfière au lever/coucher du soleil et paramoteur — confirmation directe avec notre équipe locale.',
+    hb: ['✓ Prix direct opérateur', '🚐 Transfert hôtel inclus', '🎟️ Bon de réservation immédiat'],
+    heroCta: 'Voir les tarifs et réserver ↓',
+    secH: 'Nos expériences à Vang Vieng',
+    secSub: 'Photos réelles · Calculateur de groupe instantané · Sans frais cachés',
+    btnSelect: 'Réserver →',
+    btnDetails: 'Détails',
+    detHighlights: 'Points forts & programme',
+    detIncluded: 'Ce qui est inclus',
+    detNotes: 'Bon à savoir',
+    detBook: 'Choisir cette activité et calculer →',
+    tierHintAuto: 'Tarif dégressif de groupe appliqué',
+    tierHintFlat: 'Tarif standard opérateur par personne',
+    moreNote: '📌 D’autres activités à Vang Vieng (Grottes, Blue Lagoon, Tubing) seront ajoutées prochainement.',
+    bookH: 'Réservation & Confirmation instantanée',
+    step1: '1. Participants, date et créneau',
+    step2: '2. Coordonnées & bon de confirmation',
+    lblPax: 'Nombre de participants',
+    perPerson: 'pers.',
+    weekdays: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+    monthNames: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+    lblAm: '☀️ Créneau Matin',
+    lblPm: '🌅 Coucher de soleil / Après-midi',
+    lblTourSel: 'Activité sélectionnée',
+    btnSwitch: '↑ Changer',
+    lblName: 'Nom complet',
+    lblHotel: 'Hôtel / Guesthouse (prise en charge)',
+    lblPhone: 'Votre WhatsApp / Téléphone',
+    lblEmail: 'E-mail du participant',
+    emailPh: 'ex. client@exemple.com',
+    lblPickupMap: 'Lien Google Maps du lieu de prise en charge (Optionnel)',
+    mapPh: 'Collez le lien Google Maps ou cliquez sur GPS',
+    btnGps: '📍 GPS',
+    btnGpsLoading: 'Localisation...',
+    btnGpsDone: '✓ GPS ajouté',
+    mapHint: 'Laissez vide pour générer automatiquement un lien Google Maps à partir du nom de votre hôtel.',
+    gpsErr: 'Accès GPS impossible. Veuillez coller votre lien Google Maps ou indiquer le nom de votre hôtel.',
+    lblPay: 'Mode de paiement souhaité',
+    payOpts: ['💵 Espèces (au bureau 1 jour avant l’activité)', '💳 Carte au bureau 1 jour avant (frais bancaires applicables)', '🔗 Lien de paiement en ligne via Loca Pay'],
+    ppCash: '💵 Espèces (J-1)',
+    ppCard: '💳 Carte (frais)',
+    ppLoca: '🔗 Lien Loca Pay ↗',
+    cardFeeNote: '⚠️ Espèces/carte au bureau 1 jour avant (frais carte : Visa 3%, Mastercard 6%), ou en ligne via Loca Pay.',
+    weightH: '⚖️ Poids de chaque passager (kg)',
+    weightSub: 'Obligatoire pour la sécurité en montgolfière & paramoteur',
+    paxWeightLbl: 'Passager',
+    weightPh: 'ex. 65',
+    btnGen: '🎟️ Générer le bon et envoyer',
+    rcBadge: '✓ BON DE RÉSERVATION PRÊT',
+    rcWa: '💬 Envoyer via WhatsApp',
+    rcEmail: '✉️ Copie par e-mail',
+    hostH: 'Arthur Travel · Agence Vang Vieng',
+    hostP: 'Vang Vieng, Laos · WhatsApp direct : +856 20 29 290 245',
+    btnMap: '📍 Carte Arthur Travel',
+    btnChat: '💬 Discuter sur WhatsApp',
+    grTop: 'EXCELLENT',
+    grSub: 'Voir nos avis vérifiés sur Google ↗',
+    travelH: '🚆 Arrivée & Départ de Vang Vieng (Optionnel)',
+    lblArrMode: 'Moyen d’arrivée',
+    arrOpts: ['Non précisé', '🚆 En train (Laos-Chine)', '🚐 En minivan / bus', '🚗 Voiture privée / Déjà sur place'],
+    lblDepInfo: 'Date / moyen de départ',
+    depPh: 'ex. 19 déc., 14h00 train',
+    lblTrainNo: 'Numéro de train',
+    trainNoPh: 'ex. C82 / K12',
+    lblTrainTime: 'Date & heure d’arrivée du train',
+    trainTimePh: 'ex. 17 déc., 10h30',
+    termsPre: 'J’ai lu et j’accepte les',
+    termsLink: 'Conditions Générales',
+    termsSum: 'Réservez en toute confiance : report gratuit ou remboursement intégral en cas d’annulation météo/sécurité avant le départ (transport déjà assuré non remboursable).',
+    termsErr: '⚠️ Veuillez lire et cocher les Conditions Générales avant de générer votre réservation.',
+    tmTitle: 'Conditions Générales · Arthur Travel',
+    tmSub: 'Veuillez lire attentivement avant de finaliser votre réservation',
+    tmAgreeBtn: '✓ J’ai lu et j’accepte ces conditions',
+    namePh: 'ex. Jean Dupont',
+    hotelPh: 'ex. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Domaine réservé : arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: 'Réservez en confiance (Météo & Sécurité)', items: [
+        'En cas d’annulation avant le départ (météo, sécurité ou opérationnel) : report gratuit, ou remboursement intégral si impossible.',
+        'Les transferts déjà assurés ne sont pas remboursables.',
+        'Le paiement ou la participation avec Arthur Travel vaut acceptation de ces conditions.'
+      ]},
+      { h: '1. Réservation, paiement & sécurité', items: [
+        '1.1 Réservez tôt : montgolfière et paramoteur dépendent du vent et de la météo — réservez tôt pour garder une marge de report.',
+        '1.2 Paiement : espèces/carte au bureau Arthur Travel 1 jour avant (frais bancaires par carte), ou en ligne via Loca Pay.',
+        '1.3 Poids : le poids exact (kg) de chaque passager est requis pour la sécurité des vols.'
+      ]}
+    ]
+  },
+  de: {
+    brandSub: 'Heißluftballon & Paramotor',
+    navCta: 'Jetzt buchen →',
+    heroPill: '✨ LOKALER ANBIETER IN VANG VIENG · DIREKTBUCHUNG',
+    heroH: 'Entdecken Sie Vang Vieng grenzenlos',
+    heroP: 'Kajakfahren auf dem Nam Song, Heißluftballon bei Sonnenauf-/-untergang & Tandem-Paramotor — direkte Bestätigung vor Ort.',
+    hb: ['✓ Direktpreise vom Anbieter', '🚐 Hotelabholung inklusive', '🎟️ Sofortige Buchungsbestätigung'],
+    heroCta: 'Preise prüfen & buchen ↓',
+    secH: 'Ausgewählte Erlebnisse in Vang Vieng',
+    secSub: 'Echte Fotos vor Ort · Gruppenpreis-Rechner · Keine versteckten Kosten',
+    btnSelect: 'Buchen →',
+    btnDetails: 'Details',
+    detHighlights: 'Highlights & Beschreibung',
+    detIncluded: 'Inklusivleistungen',
+    detNotes: 'Wichtige Hinweise',
+    detBook: 'Diese Tour wählen & Preis berechnen →',
+    tierHintAuto: 'Automatischer Gruppenrabatt aktiv',
+    tierHintFlat: 'Standard-Direktpreis pro Person',
+    moreNote: '📌 Weitere Aktivitäten (Höhlen, Blue Lagoon & Tubing) werden bald ergänzt.',
+    bookH: 'Reservierung & Sofortbestätigung',
+    step1: '1. Personenanzahl, Datum & Zeitfenster',
+    step2: '2. Teilnehmerdaten & Buchungsbeleg',
+    lblPax: 'Anzahl der Gäste',
+    perPerson: 'Pers.',
+    weekdays: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+    monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    lblAm: '☀️ Vormittag / Morgen',
+    lblPm: '🌅 Sonnenuntergang / Nachmittag',
+    lblTourSel: 'Gewählte Aktivität',
+    btnSwitch: '↑ Ändern',
+    lblName: 'Vollständiger Name',
+    lblHotel: 'Hotel / Guesthouse (Abholung)',
+    lblPhone: 'Ihr WhatsApp / Telefon',
+    lblEmail: 'E-Mail-Adresse',
+    emailPh: 'z. B. gast@beispiel.de',
+    lblPickupMap: 'Google-Maps-Standort für Abholung (Optional)',
+    mapPh: 'Google-Maps-Link einfügen oder GPS antippen',
+    btnGps: '📍 GPS nutzen',
+    btnGpsLoading: 'Standort...',
+    btnGpsDone: '✓ GPS gesetzt',
+    mapHint: 'Leer lassen, um automatisch einen Google-Maps-Link aus dem Hotelnamen zu erstellen.',
+    gpsErr: 'GPS nicht verfügbar. Bitte fügen Sie den Google-Maps-Link ein oder nennen Sie oben Ihr Hotel.',
+    lblPay: 'Gewünschte Zahlungsmethode',
+    payOpts: ['💵 Barzahlung (1 Tag vorher im Büro)', '💳 Kartenzahlung 1 Tag vorher im Büro (Bankgebühr fällt an)', '🔗 Online-Zahlungslink über Loca Pay'],
+    ppCash: '💵 Bar (1 Tag vorher)',
+    ppCard: '💳 Karte (Gebühr)',
+    ppLoca: '🔗 Loca Pay Link ↗',
+    cardFeeNote: '⚠️ Bar-/Kartenzahlung 1 Tag vorher im Büro (Kartengebühr: Visa 3%, Mastercard 6%) oder online per Loca Pay.',
+    weightH: '⚖️ Gewicht pro Passagier (kg)',
+    weightSub: 'Erforderlich für Heißluftballon- & Paramotor-Sicherheit',
+    paxWeightLbl: 'Passagier',
+    weightPh: 'z. B. 65',
+    btnGen: '🎟️ Bestätigung erstellen & senden',
+    rcBadge: '✓ BUCHUNGSBELEG BEREIT',
+    rcWa: '💬 Per WhatsApp senden',
+    rcEmail: '✉️ Per E-Mail kopieren',
+    hostH: 'Arthur Travel · Büro Vang Vieng',
+    hostP: 'Vang Vieng, Laos · Direktes WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel Karte',
+    btnChat: '💬 WhatsApp-Chat',
+    grTop: 'AUSGEZEICHNET',
+    grSub: 'Unsere verifizierten Google-Bewertungen lesen ↗',
+    travelH: '🚆 An- & Abreise nach Vang Vieng (Optional)',
+    lblArrMode: 'Anreise mit',
+    arrOpts: ['Keine Angabe', '🚆 Mit dem Zug (Laos-China Railway)', '🚐 Mit Minivan / Bus', '🚗 Privatwagen / Bereits vor Ort'],
+    lblDepInfo: 'Abreisedatum / Verkehrsmittel',
+    depPh: 'z. B. 19. Dez., 14:00 Zug',
+    lblTrainNo: 'Zugnummer',
+    trainNoPh: 'z. B. C82 / K12',
+    lblTrainTime: 'Ankunftszeit des Zuges',
+    trainTimePh: 'z. B. 17. Dez., 10:30 Uhr',
+    termsPre: 'Ich habe die',
+    termsLink: 'AGB & Buchungsbedingungen',
+    termsSum: 'Sicher buchen: kostenlose Umbuchung oder volle Rückerstattung bei Wetter-/Sicherheitsabsage vor Beginn (bereits erbrachte Transfers sind nicht erstattungsfähig).',
+    termsErr: '⚠️ Bitte lesen und akzeptieren Sie die AGB, bevor Sie die Buchung erstellen.',
+    tmTitle: 'AGB & Buchungsbedingungen · Arthur Travel',
+    tmSub: 'Bitte vor Abschluss der Buchung sorgfältig lesen',
+    tmAgreeBtn: '✓ Gelesen & einverstanden',
+    namePh: 'z. B. Max Müller',
+    hotelPh: 'z. B. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Vang Vieng, Laos · Reservierte Domain: arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: 'Sicher buchen (Wetter & Sicherheit)', items: [
+        'Bei Absage vor Beginn wegen Wetter, Sicherheit oder Betrieb: kostenlose Umbuchung oder volle Rückerstattung.',
+        'Bereits erbrachte Transfers sind nicht erstattungsfähig.',
+        'Mit Zahlung oder Teilnahme bei Arthur Travel akzeptieren Sie diese Bedingungen.'
+      ]},
+      { h: '1. Buchung, Zahlung & Flugsicherheit', items: [
+        '1.1 Früh buchen: Ballon & Paramotor sind wetterabhängig — buchen Sie früh für Ausweichtermine.',
+        '1.2 Zahlung: Bar/Karte 1 Tag vorher im Arthur Travel Büro (Bankgebühr bei Karte) oder online per Loca Pay.',
+        '1.3 Gewicht: Genaue Gewichtsangabe (kg) pro Passagier ist für Ballon & Paramotor Pflicht.'
+      ]}
+    ]
+  },
+  hi: {
+    brandSub: 'हॉट एयर बैलून और पैरामोटर',
+    navCta: 'अभी बुक करें →',
+    heroPill: '✨ वांग विएंग लोकल ऑपरेटर · सीधी बुकिंग',
+    heroH: 'वांग विएंग में अद्भुत रोमांच का अनुभव करें',
+    heroP: 'नाम सोंग नदी कयाकिंग, सूर्योदय/सूर्यास्त हॉट एयर बलून और पैरामोटर उड़ान — हमारी लोकल टीम के साथ तुरंत बुकिंग।',
+    hb: ['✓ सीधी ऑपरेटर कीमत', '🚐 होटल पिकअप शामिल', '🎟️ तुरंत बुकिंग स्लिप'],
+    heroCta: 'कीमत देखें और बुक करें ↓',
+    secH: 'वांग विएंग के खास अनुभव',
+    secSub: 'असली स्थानीय फोटो · ग्रुप छूट कैलकुलेटर · कोई छिपा शुल्क नहीं',
+    btnSelect: 'बुक करें →',
+    btnDetails: 'विवरण',
+    detHighlights: 'मुख्य आकर्षण और विवरण',
+    detIncluded: 'क्या शामिल है',
+    detNotes: 'ज़रूरी जानकारी',
+    detBook: 'यह टूर चुनें और कीमत देखें →',
+    tierHintAuto: 'ग्रुप छूट कीमत अपने आप लागू',
+    tierHintFlat: 'मानक प्रति-व्यक्ति दर',
+    moreNote: '📌 वांग विएंग की अन्य गतिविधियाँ (केविंग, ब्लू लैगून, ट्यूबिंग) जल्द ही जोड़ी जाएँगी।',
+    bookH: 'रिज़र्वेशन और तुरंत बुकिंग स्लिप',
+    step1: '1. यात्री संख्या, तारीख और समय चुनें',
+    step2: '2. यात्री विवरण और कन्फर्मेशन स्लिप',
+    lblPax: 'यात्रियों की संख्या',
+    perPerson: 'व्यक्ति',
+    weekdays: ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'],
+    monthNames: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+    lblAm: '☀️ सुबह का समय',
+    lblPm: '🌅 सूर्यास्त / दोपहर',
+    lblTourSel: 'चुनी गई गतिविधि',
+    btnSwitch: '↑ बदलें',
+    lblName: 'पूरा नाम',
+    lblHotel: 'होटल / गेस्टहाउस पिकअप',
+    lblPhone: 'आपका WhatsApp / फोन नंबर',
+    lblEmail: 'यात्री ईमेल (Email)',
+    emailPh: 'जैसे: guest@example.com',
+    lblPickupMap: 'पिकअप Google Maps लोकेशन (वैकल्पिक)',
+    mapPh: 'Google Maps लिंक पेस्ट करें या GPS दबाएँ',
+    btnGps: '📍 GPS उपयोग करें',
+    btnGpsLoading: 'लोकेशन खोज रहे हैं...',
+    btnGpsDone: '✓ GPS जुड़ गया',
+    mapHint: 'खाली छोड़ने पर आपके होटल के नाम से Google Maps लिंक अपने आप बन जाएगा।',
+    gpsErr: 'GPS नहीं मिल सका। कृपया Google Maps लिंक पेस्ट करें या ऊपर होटल का नाम लिखें।',
+    lblPay: 'पसंदीदा भुगतान तरीका',
+    payOpts: ['💵 नकद (गतिविधि से 1 दिन पहले ऑफिस में भुगतान)', '💳 कार्ड से 1 दिन पहले ऑफिस में (बैंक शुल्क लागू)', '🔗 Loca Pay ऑनलाइन पेमेंट लिंक'],
+    ppCash: '💵 नकद (1 दिन पहले)',
+    ppCard: '💳 कार्ड (बैंक शुल्क)',
+    ppLoca: '🔗 Loca Pay लिंक ↗',
+    cardFeeNote: '⚠️ नकद/कार्ड भुगतान 1 दिन पहले ऑफिस में करें (कार्ड शुल्क: Visa 3%, Mastercard 6%) या Loca Pay से ऑनलाइन करें।',
+    weightH: '⚖️ प्रत्येक यात्री का वजन (kg)',
+    weightSub: 'हॉट एयर बलून और पैरामोटर सुरक्षा के लिए अनिवार्य',
+    paxWeightLbl: 'यात्री',
+    weightPh: 'जैसे 65',
+    btnGen: '🎟️ बुकिंग स्लिप बनाएँ और भेजें',
+    rcBadge: '✓ बुकिंग स्लिप तैयार है',
+    rcWa: '💬 WhatsApp पर भेजें',
+    rcEmail: '✉️ ईमेल कॉपी',
+    hostH: 'Arthur Travel · वांग विएंग ऑफिस',
+    hostP: 'वांग विएंग, लाओस · सीधा WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel मैप',
+    btnChat: '💬 WhatsApp चैट',
+    grTop: 'EXCELLENT',
+    grSub: 'हमारे सत्यापित Google रिव्यू पढ़ें ↗',
+    travelH: '🚆 आगमन और प्रस्थान जानकारी (वैकल्पिक)',
+    lblArrMode: 'वांग विएंग कैसे पहुँच रहे हैं',
+    arrOpts: ['नहीं बताया गया', '🚆 ट्रेन द्वारा (लाओस-चाइना रेलवे)', '🚐 मिनीवैन / बस द्वारा', '🚗 प्राइवेट कार / पहले से वांग विएंग में'],
+    lblDepInfo: 'प्रस्थान तारीख / माध्यम',
+    depPh: 'जैसे: 19 Dec, 14:00 ट्रेन',
+    lblTrainNo: 'ट्रेन नंबर',
+    trainNoPh: 'जैसे: C82 / K12',
+    lblTrainTime: 'ट्रेन आगमन तारीख और समय',
+    trainTimePh: 'जैसे: 17 Dec, 10:30 AM',
+    termsPre: 'मैंने पढ़ लिया है और सहमत हूँ:',
+    termsLink: 'नियम एवं शर्तें (Terms & Conditions)',
+    termsSum: 'विश्वास के साथ बुक करें: मौसम/सुरक्षा के कारण शुरू होने से पहले रद्द होने पर मुफ्त रीशेड्यूल या पूरा रिफंड (दी जा चुकी ट्रांसपोर्ट सेवा रिफंडेबल नहीं है)।',
+    termsErr: '⚠️ बुकिंग बनाने से पहले कृपया नियम एवं शर्तें पढ़कर टिक करें।',
+    tmTitle: 'नियम एवं शर्तें · Arthur Travel',
+    tmSub: 'बुकिंग पूरी करने से पहले कृपया ध्यान से पढ़ें',
+    tmAgreeBtn: '✓ मैंने पढ़ लिया है और मैं सहमत हूँ',
+    namePh: 'जैसे राहुल शर्मा',
+    hotelPh: 'जैसे Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · वांग विएंग, लाओस · आरक्षित डोमेन: arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: 'विश्वास के साथ बुक करें (मौसम व सुरक्षा)', items: [
+        'शुरू होने से पहले मौसम/सुरक्षा कारणों से रद्द होने पर मुफ्त रीशेड्यूल या पूरा रिफंड।',
+        'पहले दी जा चुकी ट्रांसपोर्ट सेवा रिफंडेबल नहीं है।',
+        'Arthur Travel के साथ भुगतान या भाग लेने पर आप इन शर्तों से सहमत हैं।'
+      ]},
+      { h: '1. बुकिंग, भुगतान व सुरक्षा', items: [
+        '1.1 जल्दी बुक करें: बलून व पैरामोटर मौसम/हवा पर निर्भर हैं — शुरुआती दिन बुक करें।',
+        '1.2 भुगतान: 1 दिन पहले Arthur Travel ऑफिस में नकद/कार्ड (बैंक शुल्क लागू) या Loca Pay ऑनलाइन।',
+        '1.3 वजन: बलून व पैरामोटर सुरक्षा के लिए सही वजन (kg) देना अनिवार्य है।'
+      ]}
+    ]
+  },
+  ru: {
+    brandSub: 'Воздушный шар и парамотор',
+    navCta: 'Забронировать →',
+    heroPill: '✨ МЕСТНЫЙ ОПЕРАТОР ВАНГ ВЬЕНГА · ПРЯМАЯ БРОНЬ',
+    heroH: 'Откройте Ванг Вьенг без границ',
+    heroP: 'Каякинг по реке Нам Сонг, воздушные шары на рассвете/закате и полёты на парамоторе — мгновенное подтверждение напрямую.',
+    hb: ['✓ Прямые цены оператора', '🚐 Трансфер из отеля включён', '🎟️ Мгновенный ваучер'],
+    heroCta: 'Узнать цены и забронировать ↓',
+    secH: 'Лучшие активности в Ванг Вьенге',
+    secSub: 'Реальные фото · Автоматический расчёт для групп · Без скрытых комиссий',
+    btnSelect: 'Выбрать →',
+    btnDetails: 'Подробнее',
+    detHighlights: 'Описание и особенности',
+    detIncluded: 'Что включено',
+    detNotes: 'Полезно знать',
+    detBook: 'Выбрать этот тур и рассчитать цену →',
+    tierHintAuto: 'Применена групповая скидка',
+    tierHintFlat: 'Стандартная цена за человека',
+    moreNote: '📌 Другие туры (пещеры, Голубая лагуна, тюбинг) будут добавлены совсем скоро.',
+    bookH: 'Бронирование и мгновенный ваучер',
+    step1: '1. Количество гостей, дата и время',
+    step2: '2. Данные пассажира и подтверждение',
+    lblPax: 'Количество гостей',
+    perPerson: 'чел.',
+    weekdays: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+    monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+    lblAm: '☀️ Утренний слот',
+    lblPm: '🌅 Закат / После обеда',
+    lblTourSel: 'Выбранный тур',
+    btnSwitch: '↑ Изменить',
+    lblName: 'Имя и фамилия',
+    lblHotel: 'Отель / Гестхаус для трансфера',
+    lblPhone: 'Ваш WhatsApp / Телефон',
+    lblEmail: 'Email гостя',
+    emailPh: 'напр. guest@example.com',
+    lblPickupMap: 'Точка трансфера в Google Maps (Необязательно)',
+    mapPh: 'Вставьте ссылку Google Maps или нажмите GPS',
+    btnGps: '📍 Мой GPS',
+    btnGpsLoading: 'Поиск...',
+    btnGpsDone: '✓ GPS добавлен',
+    mapHint: 'Если оставить пустым, ссылка Google Maps создастся автоматически по названию отеля.',
+    gpsErr: 'Нет доступа к GPS. Вставьте ссылку Google Maps или укажите название отеля выше.',
+    lblPay: 'Предпочитаемый способ оплаты',
+    payOpts: ['💵 Наличными (в офисе за 1 день до тура)', '💳 Картой в офисе за 1 день (взимается банковская комиссия)', '🔗 Онлайн-ссылка оплаты через Loca Pay'],
+    ppCash: '💵 Наличные (за 1 день)',
+    ppCard: '💳 Карта (комиссия)',
+    ppLoca: '🔗 Ссылка Loca Pay ↗',
+    cardFeeNote: '⚠️ Оплата наличными/картой в офисе за 1 день (комиссия по карте: Visa 3%, Mastercard 6%) или онлайн через Loca Pay.',
+    weightH: '⚖️ Вес каждого пассажира (кг)',
+    weightSub: 'Обязательно для безопасности полёта на шаре и парамоторе',
+    paxWeightLbl: 'Пассажир',
+    weightPh: 'напр. 65',
+    btnGen: '🎟️ Создать подтверждение и отправить',
+    rcBadge: '✓ ВАУЧЕР БРОНИРОВАНИЯ ГОТОВ',
+    rcWa: '💬 Отправить в WhatsApp',
+    rcEmail: '✉️ Копия на Email',
+    hostH: 'Arthur Travel · Офис в Ванг Вьенге',
+    hostP: 'Ванг Вьенг, Лаос · Прямой WhatsApp: +856 20 29 290 245',
+    btnMap: '📍 Карта Arthur Travel',
+    btnChat: '💬 Чат в WhatsApp',
+    grTop: 'ОТЛИЧНО',
+    grSub: 'Читать наши отзывы в Google ↗',
+    travelH: '🚆 Прибытие и отъезд из Ванг Вьенга (Необязательно)',
+    lblArrMode: 'Способ прибытия',
+    arrOpts: ['Не указано', '🚆 На поезде (Ж/Д Лаос-Китай)', '🚐 На минивэне / автобусе', '🚗 Личное авто / Уже в Ванг Вьенге'],
+    lblDepInfo: 'Дата и способ отъезда',
+    depPh: 'напр. 19 дек., 14:00 поезд',
+    lblTrainNo: 'Номер поезда',
+    trainNoPh: 'напр. C82 / K12',
+    lblTrainTime: 'Дата и время прибытия поезда',
+    trainTimePh: 'напр. 17 дек., 10:30',
+    termsPre: 'Я прочитал(а) и согласен(на) с',
+    termsLink: 'Условиями бронирования',
+    termsSum: 'Бронируйте уверенно: бесплатный перенос или полный возврат при отмене по погоде/безопасности до старта (уже оказанный трансфер не возвращается).',
+    termsErr: '⚠️ Пожалуйста, ознакомьтесь и отметьте согласие с Условиями бронирования.',
+    tmTitle: 'Условия бронирования · Arthur Travel',
+    tmSub: 'Пожалуйста, ознакомьтесь перед подтверждением заказа',
+    tmAgreeBtn: '✓ Ознакомлен(а) и согласен(на)',
+    namePh: 'напр. Иван Петров',
+    hotelPh: 'напр. Riverside Boutique',
+    footTxt: '© 2026 Arthur Travel · Ванг-Вьенг, Лаос · Зарезервированный домен: arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: 'Бронируйте уверенно (Погода и безопасность)', items: [
+        'При отмене до начала из-за погоды/безопасности: бесплатный перенос или полный возврат.',
+        'Уже оказанный трансфер возврату не подлежит.',
+        'Оплата или участие с Arthur Travel означает согласие с этими условиями.'
+      ]},
+      { h: '1. Бронирование, оплата и полёты', items: [
+        '1.1 Бронируйте заранее: шар и парамотор зависят от ветра и погоды — лучше на первые дни.',
+        '1.2 Оплата: наличными/картой в офисе Arthur Travel за 1 день (по карте комиссия) или онлайн через Loca Pay.',
+        '1.3 Вес: точный вес каждого пассажира (кг) обязателен для безопасности полёта.'
+      ]}
+    ]
+  },
+  zh: {
+    brandSub: '热气球 · 动力伞直营体验',
+    navCta: '立即预订 →',
+    heroPill: '✨ 万荣本土直营 · 实拍直订零中介费',
+    heroH: '探索无界奇境：万荣精品飞天与水上之旅',
+    heroP: '南松河全景皮划艇、日出/日落热气球、双人高空动力伞 — 实拍直订，秒出电子确认单。',
+    hb: ['✓ 运营商直营价', '🚐 含万荣酒店接送', '🎟️ 秒出电子确认单'],
+    heroCta: '在线算价并立即预约 ↓',
+    secH: '万荣精选户外 & 飞行体验',
+    secSub: '100% 实景拍摄 · 人数阶梯自动算价 · 绝无隐形消费',
+    btnSelect: '去预订 →',
+    btnDetails: '查看详情',
+    detHighlights: '行程亮点与详细说明',
+    detIncluded: '费用包含服务',
+    detNotes: '出行温馨提示',
+    detBook: '选择该项目并算价预订 →',
+    tierHintAuto: '已自动按人数匹配阶梯优惠价',
+    tierHintFlat: '标准直营单人统一定价',
+    moreNote: '📌 更多万荣本地项目（溶洞探险、蓝色泻湖、轮胎漂流等）即将随完整清单陆续上线。',
+    bookH: '实时算价预订 & 秒出游客电子确认单',
+    step1: '1. 选择人数、出行日期与场次',
+    step2: '2. 填写联系方式并生成电子回执',
+    lblPax: '出行人数',
+    perPerson: '位',
+    weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+    monthNames: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+    lblAm: '☀️ 早场 / 上午出发',
+    lblPm: '🌅 夕阳 / 下午出发',
+    lblTourSel: '已选活动项目',
+    btnSwitch: '↑ 换项目',
+    lblName: '乘客姓名',
+    lblHotel: '万荣入住酒店（接送用）',
+    lblPhone: '您的 WhatsApp / 微信号或电话',
+    lblEmail: '客人电子邮箱（Email）',
+    emailPh: '例如：guest@example.com',
+    lblPickupMap: '接送点 Google 地图定位（选填）',
+    mapPh: '粘贴 Google Maps 链接，或点右侧一键定位',
+    btnGps: '📍 当前定位',
+    btnGpsLoading: '定位中...',
+    btnGpsDone: '✓ 已填入定位',
+    mapHint: '不填也会根据上方酒店名自动生成 Google 地图导航链接。',
+    gpsErr: '未能获取手机定位，请手动粘贴 Google 地图链接或填写上方酒店名。',
+    lblPay: '偏好付款方式',
+    payOpts: ['💵 现金支付（活动前 1 天到门店付款）', '💳 刷卡支付（活动前 1 天到店，需收银行手续费）', '🔗 Loca Pay 在线支付链接'],
+    ppCash: '💵 现金（提前1天到店）',
+    ppCard: '💳 刷卡（含手续费）',
+    ppLoca: '🔗 Loca Pay 在线链接 ↗',
+    cardFeeNote: '⚠️ 温馨提示：现金或刷卡请于活动前 1 天到门店支付（刷卡手续费：Visa 3%、Mastercard 6%），或通过 Loca Pay 提前线上支付。',
+    weightH: '⚖️ 每位乘客体重（kg）',
+    weightSub: '热气球与动力伞飞行安全配载必填',
+    paxWeightLbl: '乘客',
+    weightPh: '例如 65',
+    btnGen: '🎟️ 一键生成客人确认单并发送',
+    rcBadge: '✓ 预约电子回执已生成',
+    rcWa: '💬 立即发给商家 WhatsApp',
+    rcEmail: '✉️ 邮件备份发送',
+    hostH: 'Arthur Travel 万荣直营门店',
+    hostP: 'Vang Vieng, Laos · WhatsApp 直线: +856 20 29 290 245',
+    btnMap: '📍 Arthur Travel 地图定位',
+    btnChat: '💬 联系客服咨询',
+    grTop: 'EXCELLENT · 好评认证',
+    grSub: '点击查看 Google 真实游客好评 ↗',
+    travelH: '🚆 抵达与离开万荣信息（选填）',
+    lblArrMode: '抵达万荣交通方式',
+    arrOpts: ['暂不填写', '🚆 乘坐火车（中老铁路）', '🚐 大巴 / 拼车', '🚗 包车 / 已在万荣'],
+    lblDepInfo: '离开日期 / 交通方式',
+    depPh: '例如：12月19日 14:00 火车',
+    lblTrainNo: '火车车次',
+    trainNoPh: '例如：C82 / K12',
+    lblTrainTime: '火车到达日期与时间',
+    trainTimePh: '例如：12月17日 10:30',
+    termsPre: '我已阅读并同意',
+    termsLink: '《Arthur Travel 预订条款与细则》',
+    termsSum: '安心预订保障：开团前因天气或安全原因取消可免费改期或全额退款（已实际提供的接送交通费不退）。',
+    termsErr: '⚠️ 请先阅读并勾选同意《预订条款与细则》，再生成预约单。',
+    tmTitle: '预订条款与细则 · Arthur Travel',
+    tmSub: '完成预订前请仔细阅读以下条款',
+    tmAgreeBtn: '✓ 我已阅读并同意上述条款',
+    namePh: '例如：张伟 / Alex Chen',
+    hotelPh: '例如：Riverside Boutique 酒店',
+    footTxt: '© 2026 Arthur Travel · 老挝万荣 · 预留域名：arthur-travel-vangvieng.la',
+    tmSections: [
+      { h: '安心预订保障（天气与安全）', items: [
+        '开团前因天气、安全或运营原因取消：优先免费改期，无法改期则全额退款。',
+        '已实际提供的接送交通费不退。',
+        '付款或参加 Arthur Travel 活动即表示您同意本条款。'
+      ]},
+      { h: '1. 预订、付款与飞行安全', items: [
+        '1.1 建议尽早预订：热气球与动力伞受天气风力影响，建议行程早期预订留出改期余地。',
+        '1.2 提前付款：活动前 1 天在 Arthur Travel 门店付现金/刷卡（刷卡收银行手续费），或 Loca Pay 线上付。',
+        '1.3 体重申报：热气球与动力伞须如实提供每位乘客体重（kg）以保障安全。'
+      ]}
+    ]
+  }
+};
+
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function buildDynamicMonths(startYear, startMonth0, startDay, count) {
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    const dt = new Date(startYear, startMonth0 + i, 1);
+    const y = dt.getFullYear();
+    const m0 = dt.getMonth();
+    const days = new Date(y, m0 + 1, 0).getDate();
+    const startOffset = (dt.getDay() + 6) % 7; // Mon=0..Sun=6
+    list.push({
+      year: y,
+      month0: m0,
+      mShort: SHORT_MONTHS[m0],
+      startOffset,
+      days,
+      minDay: (i === 0) ? startDay : 1
+    });
+  }
+  return list;
+}
+const NOW_DATE = new Date();
+const CAL_MONTHS = buildDynamicMonths(NOW_DATE.getFullYear(), NOW_DATE.getMonth(), NOW_DATE.getDate(), 25);
+
+let curLang = 'en';
+let curTourIdx = 0;
+let modalTourIdx = 0;
+let curPax = 1;
+let curMonthIdx = 0;
+let curDay = NOW_DATE.getDate();
+let curSlot = 'am';
+let lastBookingText = '';
+let passengerWeights = [];
+
+if (!SITE_CONFIG.previewMode) {
+  document.getElementById('preview-bar').classList.add('hidden');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function calcTourPricing(tour, pax) {
+  if (tour.flatPrice) {
+    return { unit: tour.flatPrice, total: tour.flatPrice * pax, tierNote: '' };
+  }
+  const tier = tour.tiers.find(t => pax >= t.min) || tour.tiers[tour.tiers.length - 1];
+  return { unit: tier.price, total: tier.price * pax, tierNote: `${pax} Pax Tier` };
+}
+
+function renderTours() {
+  const u = UI[curLang];
+  document.getElementById('tours-grid').innerHTML = SITE_CONFIG.tours.map((t, idx) => `
+    <div class="tour-card ${idx === curTourIdx ? 'active-tour' : ''}" onclick="pickTourScroll(${idx})">
+      <div class="tc-media">
+        <img src="${t.img}" alt="${t.name[curLang]}" style="object-position:${t.pos||'center center'}">
+        <span class="tc-badge">${t.badge[curLang]}</span>
+      </div>
+      <div class="tc-body">
+        <h3>${t.name[curLang]}</h3>
+        <p>${t.desc[curLang]}</p>
+        <div class="tier-pills">
+          ${t.tierLabels[curLang].map(lb => `<span class="tier-pill">${lb}</span>`).join('')}
+        </div>
+        <div class="tc-foot">
+          <div class="tc-price">${t.fromTxt[curLang]}</div>
+          <div class="tc-actions">
+            <button class="tc-det-btn" type="button" onclick="event.stopPropagation(); openDetails(${idx})">${u.btnDetails}</button>
+            <button class="tc-btn" type="button" onclick="event.stopPropagation(); pickTourScroll(${idx})">${u.btnSelect}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  updateLiveSummary();
+}
+
+function updateLiveSummary() {
+  const u = UI[curLang];
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const pr = calcTourPricing(t, curPax);
+  document.getElementById('sel-tour-badge').textContent = `${t.name[curLang]} · $${pr.total}`;
+  document.getElementById('tier-hint').textContent = t.flatPrice ? u.tierHintFlat : u.tierHintAuto;
+  document.getElementById('pax-val').textContent = curPax;
+  document.getElementById('live-total').textContent = `$${pr.total}`;
+  document.getElementById('live-unit').textContent = `$${pr.unit} / ${u.perPerson}`;
+  document.getElementById('sub-am').textContent = t.amSub[curLang];
+  document.getElementById('sub-pm').textContent = t.pmSub[curLang];
+  renderWeightFields();
+}
+
+function renderWeightFields() {
+  const u = UI[curLang];
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const box = document.getElementById('weight-box');
+  if (!t.requiresWeight) {
+    box.classList.remove('open');
+    return;
+  }
+  box.classList.add('open');
+  document.getElementById('lbl-weight-h').textContent = u.weightH;
+  document.getElementById('lbl-weight-sub').textContent = u.weightSub;
+  const grid = document.getElementById('weight-grid');
+  const html = [];
+  for (let i = 0; i < curPax; i++) {
+    const val = passengerWeights[i] !== undefined ? passengerWeights[i] : '';
+    html.push(`
+      <div class="weight-item">
+        <label for="in-w-${i}">${esc(u.paxWeightLbl)} ${i + 1}</label>
+        <div class="weight-input-wrap">
+          <input type="number" id="in-w-${i}" min="15" max="200" inputmode="decimal" placeholder="${esc(u.weightPh)}" value="${esc(val)}" oninput="onWeightInput(${i}, this.value)">
+          <span class="weight-unit">kg</span>
+        </div>
+      </div>
+    `);
+  }
+  grid.innerHTML = html.join('');
+}
+
+function onWeightInput(idx, val) {
+  passengerWeights[idx] = val;
+}
+
+function pickTourScroll(idx) {
+  selectTour(idx);
+  document.getElementById('book-now').scrollIntoView({ behavior: 'smooth' });
+}
+
+function selectTour(idx) {
+  curTourIdx = idx;
+  renderTours();
+}
+
+function changePax(delta) {
+  curPax = Math.max(1, Math.min(15, curPax + delta));
+  updateLiveSummary();
+}
+
+function formatMonthTitle(cm, lang) {
+  const mName = UI[lang].monthNames[cm.month0];
+  if (lang === 'zh') return `${cm.year}年 ${mName}`;
+  return `${mName} ${cm.year}`;
+}
+
+function renderCalendar() {
+  const u = UI[curLang];
+  const cm = CAL_MONTHS[curMonthIdx];
+  document.getElementById('cal-month').textContent = formatMonthTitle(cm, curLang);
+  document.getElementById('cal-prev').disabled = (curMonthIdx === 0);
+  document.getElementById('cal-next').disabled = (curMonthIdx === CAL_MONTHS.length - 1);
+  document.getElementById('cal-weekdays').innerHTML = u.weekdays.map(w => `<span>${w}</span>`).join('');
+
+  const cells = [];
+  for (let i = 0; i < cm.startOffset; i++) {
+    cells.push(`<div class="cal-day disabled"></div>`);
+  }
+  for (let d = 1; d <= cm.days; d++) {
+    const dis = d < cm.minDay;
+    const cls = 'cal-day' + (dis ? ' disabled' : (d === curDay ? ' selected' : ''));
+    const clk = dis ? '' : `onclick="selectDay(${d})"`;
+    cells.push(`<div class="${cls}" ${clk}>${d}</div>`);
+  }
+  document.getElementById('cal-days').innerHTML = cells.join('');
+}
+
+function shiftMonth(delta) {
+  const nxt = curMonthIdx + delta;
+  if (nxt < 0 || nxt >= CAL_MONTHS.length) return;
+  curMonthIdx = nxt;
+  curDay = CAL_MONTHS[curMonthIdx].minDay;
+  renderCalendar();
+}
+
+function selectDay(d) {
+  curDay = d;
+  renderCalendar();
+}
+
+function selectSlot(sl) {
+  curSlot = sl;
+  document.getElementById('slot-am').classList.toggle('active', sl === 'am');
+  document.getElementById('slot-pm').classList.toggle('active', sl === 'pm');
+}
+
+const LANG_META = [
+  { code: 'en', label: 'English', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect y="0" width="24" height="1.3"/><rect y="2.6" width="24" height="1.3"/><rect y="5.2" width="24" height="1.3"/><rect y="7.8" width="24" height="1.3"/><rect y="10.4" width="24" height="1.3"/><rect y="13" width="24" height="1.3"/><rect y="14.7" width="24" height="1.3"/></g><rect width="10.5" height="8.5" fill="#3c3b6e"/></svg>' },
+  { code: 'fr', label: 'Français', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ed2939"/></svg>' },
+  { code: 'de', label: 'Deutsch', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#000"/><rect y="5.3" width="24" height="5.4" fill="#dd0000"/><rect y="10.6" width="24" height="5.4" fill="#ffce00"/></svg>' },
+  { code: 'hi', label: 'हिन्दी', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#ff9933"/><rect y="5.3" width="24" height="5.4" fill="#fff"/><rect y="10.6" width="24" height="5.4" fill="#138808"/><circle cx="12" cy="8" r="2" fill="none" stroke="#000080" stroke-width="0.7"/></svg>' },
+  { code: 'ru', label: 'Русский', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="5.4" fill="#fff"/><rect y="5.3" width="24" height="5.4" fill="#0039a6"/><rect y="10.6" width="24" height="5.4" fill="#d52b1e"/></svg>' },
+  { code: 'zh', label: '中文（中国）', flag: '<svg class="flag-svg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#de2910"/><polygon points="4.5,2.2 5.2,4.3 7.4,4.3 5.6,5.6 6.3,7.7 4.5,6.4 2.7,7.7 3.4,5.6 1.6,4.3 3.8,4.3" fill="#ffde00"/></svg>' }
+];
+
+function renderLangMenu() {
+  const cur = LANG_META.find(m => m.code === curLang) || LANG_META[0];
+  document.getElementById('cur-flag').innerHTML = cur.flag;
+  document.getElementById('cur-lang-name').textContent = cur.label;
+  document.getElementById('lang-menu').innerHTML = LANG_META.map(m => `
+    <button type="button" class="lang-opt ${m.code === curLang ? 'active' : ''}" onclick="setLang('${m.code}')">
+      ${m.flag}<span>${m.label}</span>
+    </button>
+  `).join('');
+}
+
+function toggleLangMenu() {
+  document.getElementById('lang-wrap').classList.toggle('open');
+}
+
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('#lang-wrap')) {
+    document.getElementById('lang-wrap').classList.remove('open');
+  }
+});
+
+function setLang(code) {
+  curLang = code;
+  document.getElementById('lang-wrap').classList.remove('open');
+  renderLangMenu();
+  const u = UI[code];
+  document.getElementById('brand-sub').textContent = u.brandSub;
+  document.getElementById('nav-cta').textContent = u.navCta;
+  document.getElementById('hero-pill').textContent = u.heroPill;
+  document.getElementById('hero-h').textContent = u.heroH;
+  document.getElementById('hero-p').textContent = u.heroP;
+  u.hb.forEach((txt, i) => document.getElementById('hb-' + (i + 1)).textContent = txt);
+  document.getElementById('hero-cta').textContent = u.heroCta;
+  document.getElementById('sec-h').textContent = u.secH;
+  document.getElementById('sec-sub').textContent = u.secSub;
+  document.getElementById('more-note').textContent = u.moreNote;
+  document.getElementById('book-h').textContent = u.bookH;
+  document.getElementById('lbl-step1').textContent = u.step1;
+  document.getElementById('lbl-step2').textContent = u.step2;
+  document.getElementById('lbl-pax').textContent = u.lblPax;
+  document.getElementById('lbl-am').textContent = u.lblAm;
+  document.getElementById('lbl-pm').textContent = u.lblPm;
+  document.getElementById('btn-switch-tour').textContent = u.btnSwitch;
+  document.getElementById('lbl-name').textContent = u.lblName;
+  document.getElementById('lbl-hotel').textContent = u.lblHotel;
+  document.getElementById('lbl-phone').textContent = u.lblPhone;
+  document.getElementById('lbl-email').textContent = u.lblEmail;
+  document.getElementById('in-email').placeholder = u.emailPh;
+  document.getElementById('lbl-pickup-map').textContent = u.lblPickupMap;
+  document.getElementById('in-pickup-map').placeholder = u.mapPh;
+  document.getElementById('btn-gps').textContent = u.btnGps;
+  document.getElementById('lbl-map-hint').textContent = u.mapHint;
+  document.getElementById('lbl-pay').textContent = u.lblPay;
+  document.getElementById('pp-cash').textContent = u.ppCash;
+  document.getElementById('pp-card').textContent = u.ppCard;
+  document.getElementById('pp-loca').textContent = u.ppLoca;
+  document.getElementById('lbl-card-fee').textContent = u.cardFeeNote;
+  renderPaymentOptions();
+  document.getElementById('btn-generate').textContent = u.btnGen;
+  document.getElementById('rc-badge').textContent = u.rcBadge;
+  document.getElementById('rc-wa-link').textContent = u.rcWa;
+  document.getElementById('rc-email-btn').textContent = u.rcEmail;
+  document.getElementById('host-h').textContent = u.hostH;
+  document.getElementById('host-p').textContent = u.hostP;
+  document.getElementById('btn-map').textContent = u.btnMap;
+  document.getElementById('btn-chat').textContent = u.btnChat;
+  document.getElementById('gr-top').textContent = u.grTop;
+  document.getElementById('gr-sub').innerHTML = `<u>${esc(u.grSub)}</u>`;
+  document.getElementById('lbl-travel-h').textContent = u.travelH;
+  document.getElementById('lbl-arr-mode').textContent = u.lblArrMode;
+  document.getElementById('lbl-dep-info').textContent = u.lblDepInfo;
+  document.getElementById('in-dep-info').placeholder = u.depPh;
+  document.getElementById('lbl-train-no').textContent = u.lblTrainNo;
+  document.getElementById('in-train-no').placeholder = u.trainNoPh;
+  document.getElementById('lbl-train-time').textContent = u.lblTrainTime;
+  document.getElementById('in-train-time').placeholder = u.trainTimePh;
+  document.getElementById('lbl-terms-pre').textContent = u.termsPre;
+  document.getElementById('btn-open-terms').textContent = u.termsLink;
+  document.getElementById('lbl-terms-sum').textContent = u.termsSum;
+  document.getElementById('lbl-terms-err').textContent = u.termsErr;
+  if (u.namePh) document.getElementById('in-name').placeholder = u.namePh;
+  if (u.hotelPh) document.getElementById('in-hotel').placeholder = u.hotelPh;
+  if (u.footTxt) document.getElementById('foot-txt').textContent = u.footTxt;
+  renderArrivalOptions();
+  renderTours();
+  renderCalendar();
+  updateLiveSummary();
+}
+
+function fillCurrentLocation() {
+  const u = UI[curLang];
+  const btn = document.getElementById('btn-gps');
+  if (!navigator.geolocation) {
+    alert(u.gpsErr);
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = u.btnGpsLoading;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      document.getElementById('in-pickup-map').value = `https://maps.google.com/?q=${lat},${lng}`;
+      btn.disabled = false;
+      btn.textContent = u.btnGpsDone;
+      setTimeout(() => { btn.textContent = UI[curLang].btnGps; }, 2200);
+    },
+    () => {
+      btn.disabled = false;
+      btn.textContent = UI[curLang].btnGps;
+      alert(u.gpsErr);
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+function resolvePickupMapUrl(rawMap, rawHotel) {
+  const m = rawMap.trim();
+  if (m) {
+    if (/^https?:\/\//i.test(m)) return m;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m)}`;
+  }
+  const h = rawHotel.trim();
+  if (h) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h + ' Vang Vieng Laos')}`;
+  }
+  return 'https://maps.app.goo.gl/g7V8pXY57Fjdqbk89?g_st=ac';
+}
+
+const ARR_MODES_EN = [
+  '',
+  'By Train (Laos-China Railway)',
+  'By Minivan / Bus',
+  'Private Car / Already in Vang Vieng'
+];
+
+function renderArrivalOptions() {
+  const sel = document.getElementById('sel-arr-mode');
+  const prev = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = UI[curLang].arrOpts.map((txt, i) => `<option value="${i}">${esc(txt)}</option>`).join('');
+  sel.selectedIndex = prev < UI[curLang].arrOpts.length ? prev : 0;
+  toggleTrainFields();
+}
+
+function toggleTrainFields() {
+  const idx = Math.max(0, document.getElementById('sel-arr-mode').selectedIndex);
+  document.getElementById('train-fields').classList.toggle('open', idx === 1);
+}
+
+const PAY_METHODS_EN = [
+  'Cash (Pay at Office 1 Day Prior to Activity)',
+  'Card at Office 1 Day Prior (Bank fee applies)',
+  'Online Payment Link via Loca Pay (https://loca.la/locapay/)'
+];
+
+function renderPaymentOptions() {
+  const sel = document.getElementById('sel-pay');
+  const prev = Math.max(0, sel.selectedIndex);
+  sel.innerHTML = UI[curLang].payOpts.map((txt, i) => `<option value="${i}">${esc(txt)}</option>`).join('');
+  sel.selectedIndex = prev < UI[curLang].payOpts.length ? prev : 0;
+}
+
+function clearTermsWarn() {
+  document.getElementById('terms-consent').classList.remove('warn');
+}
+
+const FULL_TERMS_EN_HTML = `
+<div class="tm-full-box">
+  <h4>Book with Confidence</h4>
+  <p>If your activity cannot operate before it begins because of unsafe weather, safety concerns or operational problems, we will normally offer another available date or time. If rescheduling is not possible or reasonably suitable, you can receive a full refund.</p>
+  <p>Transportation services already provided are non-refundable.</p>
+  <p>Please read these Terms and Conditions before completing your booking. By completing payment or participating in an activity booked through <strong>Arthur Travel</strong>, you confirm that you have read, understood and agreed to these terms.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>1. Booking, Payment, and Confirmation</h4>
+  <h5>1.1 Book Early During Your Stay</h5>
+  <p>Paramotor and hot air balloon activities depend on weather, wind, visibility, safety and operational conditions. We strongly recommend booking for the earliest suitable day of your stay. Booking on your final day may leave no opportunity to reschedule if the activity cannot operate.</p>
+  <h5>1.2 Advance Booking and Payment</h5>
+  <p>Availability may be limited, especially during busy periods. Unless otherwise agreed in writing, full payment should be completed at least 48 hours before the scheduled activity.</p>
+  <p>A booking is confirmed only when:</p>
+  <ul>
+    <li>The required payment has been received.</li>
+    <li>Arthur Travel has confirmed the booking.</li>
+    <li>The customer has received a confirmation message, email or booking voucher.</li>
+  </ul>
+  <p>Unpaid reservations may be placed on a waiting list. Priority is given to fully paid bookings. Payment at the activity location or during hotel pick-up is not normally accepted unless approved by Arthur Travel in advance.</p>
+  <h5>1.3 Prices and Promotions</h5>
+  <p>The price confirmed at the time of booking applies to that booking. Prices and promotions may differ between Arthur Travel, local operators, hotels, travel agents, online platforms and other sellers. Finding a lower price after booking is not a valid reason for a refund or price adjustment. Promotions may be limited by date, time, availability, booking channel, activity package or promotional code.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>2. Customer and Travel Information</h4>
+  <p>Customers must provide complete and accurate information, which may include:</p>
+  <ul>
+    <li>Full name as shown on the passport.</li>
+    <li>Passport number or a clear passport information-page photo, where required.</li>
+    <li>Telephone number, email address and WhatsApp number.</li>
+    <li>Number, age and weight of participants where required.</li>
+    <li>Hotel name, accommodation address or meeting location.</li>
+    <li>Arrival date and time at the destination.</li>
+    <li>Departure date and time from the destination.</li>
+    <li>Relevant health, mobility or safety information.</li>
+  </ul>
+  <p>Passport information may be required for passenger registration, insurance, aviation compliance, activity-site requirements or verification by the operator or relevant authorities.</p>
+  <p>Arrival and departure information helps our team recommend the earliest suitable activity date and identify possible rescheduling opportunities if weather conditions change. Providing travel details does not guarantee suitable weather or activity availability. Customers remain responsible for allowing sufficient flexibility in their travel plans.</p>
+  <p>Arthur Travel is not responsible for delays, missed activities, denied participation or additional costs caused by incorrect, incomplete or late information supplied by the customer.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>3. Activity Times, Weather, and Operational Decisions</h4>
+  <h5>3.1 Estimated Times</h5>
+  <p>Activity times, hotel pick-up times, take-off times, meeting times and activity durations are estimates and may change because of:</p>
+  <ul>
+    <li>Weather or visibility; wind direction or speed.</li>
+    <li>Airspace or aviation restrictions.</li>
+    <li>Equipment or staff availability.</li>
+    <li>Road or transportation conditions.</li>
+    <li>Safety or operational requirements; delays involving other participants.</li>
+  </ul>
+  <p>Customers must remain reachable and check WhatsApp, email or the agreed communication channel before the activity.</p>
+  <h5>3.2 Weather Decisions</h5>
+  <p>Weather forecasts are not guarantees. Conditions may change quickly, and the final decision may be made shortly before the scheduled activity. The pilot, operator or authorised local team has final authority to delay, modify, reschedule or cancel an activity for safety reasons. Customers must not pressure a pilot, driver, operator or staff member to proceed when conditions are considered unsafe.</p>
+  <h5>3.3 Sunrise and Sunset Experiences</h5>
+  <p>Sunrise and sunset bookings are scheduled to provide the best reasonable opportunity to experience those periods of the day. Arthur Travel cannot guarantee that the sun, sunrise, sunset, specific colours, lighting or photographic conditions will be visible. Visibility may be affected by clouds, rain, fog, haze, mountains, delayed take-off, route changes, aviation restrictions or other circumstances outside our control.</p>
+  <p>If the activity operates during the booked sunrise or sunset period, it is considered delivered even when the sun is partially visible or not visible. If the main activity is completed at another time, the refund applies only to the Exclusive Sunrise or Sunset Add-On and not to the main activity price.</p>
+  <h5>3.4 Voluntary Refusal to Participate</h5>
+  <p>Customers are always free to decline participation. If the authorised pilot or operator determines that the activity can proceed safely, a decision not to participate due to personal preference, fear, weather forecasts or expected visibility is treated as a customer-initiated cancellation under Section 6. This does not limit rights relating to genuine safety concerns, service failures or applicable legal protections.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>4. Routes and Activity Changes</h4>
+  <h5>4.1 Hot Air Balloon Routes</h5>
+  <p>Hot air balloons travel according to wind direction. A specific route, altitude, landmark, landing location or flight direction cannot be guaranteed. Changes resulting from natural wind movement do not qualify for a refund when the activity is safely completed.</p>
+  <h5>4.2 Paramotor Routes</h5>
+  <p>Paramotor pilots may change the planned route because of weather, wind, visibility, airspace restrictions or safety requirements. If a specifically booked route cannot be flown safely before take-off, the customer may be offered:</p>
+  <ul>
+    <li>The option to reschedule for another available date when the original route is possible; or</li>
+    <li>An alternative route with a partial refund equal to the applicable price difference.</li>
+  </ul>
+  <p>The customer's choice must be confirmed before the activity begins whenever reasonably possible. If conditions change after take-off and the pilot must modify the route immediately for safety, Arthur Travel will review the service actually provided and offer a fair resolution where there is a meaningful difference between the purchased route and the completed route. A safety-related route change does not automatically qualify for a full refund.</p>
+  <h5>4.3 Activities Changed After Starting</h5>
+  <p>If an activity must be shortened, redirected, interrupted or ended early after it begins, any refund or alternative arrangement will depend on how much of the activity was completed, the reason for the change, the pilot's or operator's safety decision, and the difference between the booked and delivered service. A full refund is not automatic once an activity has begun.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>5. Pick-Up, Drop-Off, and Meeting Points</h4>
+  <p>Hotel pick-up and drop-off is an optional add-on unless clearly stated as included in the selected package. Customers must check whether the Pick-Up and Drop-Off Service is included.</p>
+  <h5>5.1 Customers with the Transfer</h5>
+  <p>Customers must provide the correct hotel name, location and reachable contact number, and must be ready at the confirmed pick-up point before the stated time. Drivers may be unable to wait because other customers and scheduled activities may be affected. Pick-up times may change because of weather, road conditions, schedules or operational requirements.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>6. Customer Cancellations and Changes</h4>
+  <h5>6.1 Seasonal Cancellation and Refund Policy</h5>
+  <p>These conditions apply to customer-initiated cancellations. The applicable season is determined by the scheduled activity date, not the booking or cancellation date. All deadlines are calculated using Lao/Thai local time (UTC+7), based on the scheduled activity start time.</p>
+  <p><strong>High Season (1 September – 31 March)</strong></p>
+  <table class="tm-tbl">
+    <thead><tr><th>Notice before activity</th><th>Refund</th></tr></thead>
+    <tbody>
+      <tr><td>72 hours or more</td><td><strong>100%</strong></td></tr>
+      <tr><td>48 to less than 72 hours</td><td><strong>50%</strong></td></tr>
+      <tr><td>24 to less than 48 hours</td><td><strong>25%</strong></td></tr>
+      <tr><td>Less than 24 hours</td><td><strong>0%</strong></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Low Season (1 April – 31 August)</strong></p>
+  <table class="tm-tbl">
+    <thead><tr><th>Notice before activity</th><th>Refund</th></tr></thead>
+    <tbody>
+      <tr><td>48 hours or more</td><td><strong>100%</strong></td></tr>
+      <tr><td>24 to less than 48 hours</td><td><strong>50%</strong></td></tr>
+      <tr><td>Less than 24 hours</td><td><strong>0%</strong></td></tr>
+    </tbody>
+  </table>
+  <p>The cancellation time is based on when Arthur Travel receives the written request through an official communication channel.</p>
+  <h5>6.2 Cancellation Within 24 Hours</h5>
+  <p>Cancellations made less than 24 hours before the scheduled start time are non-refundable. Changes to the date, time, activity, participant or pick-up arrangements within 24 hours are not guaranteed and may be refused.</p>
+  <h5>6.3 Customer-Requested Rescheduling</h5>
+  <p>Rescheduling requested more than 24 hours in advance is subject to availability and current pricing. Any price difference, transportation charge, add-on cost or non-refundable third-party fee may be payable by the customer. If a booking is rescheduled at the customer's request, any subsequent cancellation is subject to the original cancellation conditions or those applicable to the rescheduled activity, whichever results in the lower refund. This restriction does not apply to rescheduling initiated by Arthur Travel or its operating provider due to weather, safety or operational reasons.</p>
+  <h5>6.4 Emergencies</h5>
+  <p>Customers experiencing illness, accidents, travel disruption or another genuine emergency should contact Arthur Travel as soon as possible. An emergency does not automatically guarantee a refund. Arthur Travel may offer rescheduling or another reasonable solution after reviewing the circumstances and available evidence.</p>
+  <h5>6.5 Partial Group Cancellations</h5>
+  <p>Cancellation conditions apply individually to each cancelled participant. If a partial cancellation affects eligibility for a group discount, package price or promotional offer, the remaining booking may be recalculated only under conditions disclosed before booking. Any adjustment will be clearly communicated.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>7. Late Arrival and No-Shows</h4>
+  <p>A customer may be considered late or a no-show when they:</p>
+  <ul>
+    <li>Are not ready at the confirmed pick-up time or fail to arrive at the meeting point on time.</li>
+    <li>Cannot be contacted or provide an incorrect hotel/meeting location.</li>
+    <li>Oversleep, forget the booking, or miss the activity due to personal travel arrangements.</li>
+    <li>Decide not to participate without sufficient notice.</li>
+  </ul>
+  <p>Drivers and operators may be unable to delay the activity for late customers. Where availability permits, Arthur Travel may offer a later time or rescheduling, but this is not guaranteed and may involve additional charges. No-show bookings are non-refundable.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>8. Cancellation or Changes by Arthur Travel</h4>
+  <p>Arthur Travel or the operating provider may delay, modify, reschedule or cancel an activity because of unsafe weather, equipment problems, pilot or staff illness, safety concerns, aviation or government restrictions, operational problems, or other circumstances preventing safe operation.</p>
+  <p>If the activity is cancelled before it begins, customers will normally be offered an alternative date or time, or a full refund if rescheduling is not possible or reasonably suitable. If Arthur Travel or the provider makes a significant change to the booked service, the available resolution will depend on the type of change and may include rescheduling, a partial refund, an alternative service or a full refund.</p>
+  <p>Seasonal customer cancellation restrictions do not apply to cancellations initiated by Arthur Travel or its provider. A full flight refund excludes transportation already provided.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>9. Payments, Refunds, Fees, and Exchange Rates</h4>
+  <h5>9.1 Online Card Payments</h5>
+  <p>Secure online card payments are processed normally in USD. Arthur Travel does not absorb its standard online card-processing cost. The customer's bank or card provider may still charge its own international transaction, conversion or account fees.</p>
+  <h5>9.2 Local Payments in Laos</h5>
+  <p>Approved local payments are normally charged in Lao Kip using a local commercial exchange rate that may be higher than the international mid-market or bank rate. Physical credit card payments made locally are subject to an additional <strong>3% bank fee for Visa</strong> and <strong>6% bank fee for Mastercard</strong>. The final local amount and applicable exchange rate should be confirmed before payment.</p>
+  <h5>9.3 Refund Processing</h5>
+  <p>Refunds are processed in cash in local currency (LAK) or USD.</p>
+  <h5>9.4 Refund Currency and Exchange-Rate Differences</h5>
+  <p>Arthur Travel processes refunds based on the booking amount and currency received by Arthur Travel. If the customer paid through a bank, card, Wise or another provider using a different currency, the amount shown in the customer's local currency may vary due to exchange-rate fluctuations, refund-date rates, issuer/provider conversion rates, international transfer charges, or non-refundable processing fees. Arthur Travel is not required to refund more than the amount payable in the original settlement currency.</p>
+  <h5>9.5 Customer-Initiated Refund Costs</h5>
+  <p>When a refund is requested for a reason not caused by Arthur Travel or the operating provider, non-refundable processing fees, transfer fees, currency-conversion costs and other third-party charges may be deducted where permitted.</p>
+  <h5>9.6 Arthur Travel or Provider Error</h5>
+  <p>If a refund is required because of a confirmed error, cancellation or service failure caused by Arthur Travel or the assigned provider, Arthur Travel will cover reasonable refund-processing costs under its control. Exchange-rate movements and independent third-party bank charges remain outside Arthur Travel's control.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>10. Safety, Health, and Customer Conduct</h4>
+  <h5>10.1 Safety Instructions</h5>
+  <p>Customers must follow all reasonable instructions given by pilots, operators, drivers and local staff. Participation may be refused or stopped without refund if a customer ignores safety instructions, acts aggressively or dangerously, interferes with the pilot or equipment, refuses required safety gear, creates a risk to themselves or others, or appears unable to participate safely.</p>
+  <h5>10.2 Health and Personal Responsibility</h5>
+  <p>Paramotor and hot air balloon activities do not normally require a high level of physical fitness. Customers with a medical condition, injury, pregnancy, recent surgery, mobility concern or any health issue that may affect participation should inform Arthur Travel before the activity. By participating, customers acknowledge the ordinary risks of outdoor aviation activities. Arthur Travel is not responsible for a pre-existing medical condition aggravated during or after the activity when not caused by negligence and not disclosed beforehand. Nothing in these Terms excludes liability that cannot legally be excluded.</p>
+  <h5>10.3 Alcohol and Drugs</h5>
+  <p>Participation while impaired by alcohol, illegal drugs or another substance affecting judgment or coordination is prohibited and may be refused without refund.</p>
+  <h5>10.4 Age, Weight, and Participation Requirements</h5>
+  <p>Some activities have age, weight, height, health or mobility restrictions. Customers must provide accurate information before booking. Participation may be refused without refund when inaccurate or undisclosed information makes the customer ineligible or creates a safety risk.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>11. Local Operating Partners and Customer Support</h4>
+  <p>Arthur Travel provides booking, payment, customer service and activity coordination. The activity itself may be delivered by carefully selected local operators, pilots, drivers and other service providers. Operational decisions involving routes, pilot assignment, equipment, schedules, launch locations, landing locations and transportation may be made by the local provider.</p>
+  <p>Arthur Travel remains the customer's main point of contact and will coordinate with the provider to work toward a fair and reasonable resolution if any issue occurs. Please report concerns to local staff immediately or contact Arthur Travel as soon as possible.</p>
+  <h5>11.1 Third-Party Bookings</h5>
+  <p>Bookings made through third-party websites, travel agencies, hotels or independent resellers may be subject to their own booking and cancellation conditions. Refund requests for such bookings should normally be submitted through the original booking channel.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>12. Risk, Liability, Force Majeure, and General Terms</h4>
+  <h5>12.1 Assumption of Risk</h5>
+  <p>Paramotoring and hot air ballooning involve inherent risks associated with aviation, outdoor activities, weather, transportation, take-off, landing and changing operational conditions. By participating, customers voluntarily accept the ordinary risks associated with the selected activity.</p>
+  <h5>12.2 Personal Belongings</h5>
+  <p>Customers are responsible for their phones, cameras, passports, money, bags, jewellery, clothing and other personal belongings. Arthur Travel is not responsible for loss or damage unless directly caused by negligence for which liability cannot legally be excluded.</p>
+  <h5>12.3 Photos and Videos</h5>
+  <p>Photo and video services depend on equipment availability and technical performance. Arthur Travel cannot guarantee that every part of an activity will be recorded or meet a particular creative expectation. If a paid media add-on cannot be delivered due to a confirmed technical failure, the remedy is limited to the amount paid for that add-on.</p>
+  <h5>12.4 Limitation of Liability</h5>
+  <p>To the extent permitted by applicable law, Arthur Travel is not responsible for indirect or consequential losses such as missed flights, buses or trains, additional hotels or transportation, loss of holiday time or income, independent travel expenses, or personal disappointment caused by weather or natural conditions. Customers should allow sufficient time between the activity and onward travel. Nothing excludes liability for gross negligence, willful misconduct or liability that cannot legally be excluded.</p>
+  <h5>12.5 Force Majeure</h5>
+  <p>Arthur Travel is not liable for delays, interruptions, schedule changes or inability to operate caused by events beyond its reasonable control, including severe weather, natural disasters, floods, fires, road closures, government or aviation/airspace restrictions, political unrest, public-health emergencies, power/internet failures, or transportation disruption. Where possible, Arthur Travel will make reasonable efforts to offer an alternative date, time or practical solution.</p>
+  <h5>12.6 Complaints and Disputes</h5>
+  <p>Customers should contact Arthur Travel directly and allow a reasonable opportunity to investigate and resolve any complaint, considering independent mediation before litigation where permitted by law. This does not affect mandatory consumer rights.</p>
+  <h5>12.7 Policy Updates · 12.8 Discretionary Exceptions · 12.9 Severability · 12.10 Consumer Rights</h5>
+  <p>Arthur Travel may update these Terms when legal, operational, payment, safety or service requirements change; the version available at booking confirmation normally applies. Any goodwill refund or discretionary exception is assessed case by case. If any provision is unenforceable, the remaining provisions continue in full effect. Nothing limits mandatory consumer rights under applicable law.</p>
+</div>
+
+<div class="tm-full-box">
+  <h4>Acceptance</h4>
+  <p>By proceeding with the booking, you confirm that:</p>
+  <ul>
+    <li>You have read and understood these Terms and Conditions.</li>
+    <li>You understand the cancellation and refund rules.</li>
+    <li>You understand that activities depend on weather and safety conditions.</li>
+    <li>You understand that schedules, routes and locations may change.</li>
+    <li>You understand that sunrise or sunset visibility cannot be guaranteed.</li>
+    <li>You agree to follow all safety instructions.</li>
+    <li>You accept these Terms for yourself and for any participant included in your booking whom you are authorised to represent.</li>
+    <li>You accept the version of these Terms applicable at the time of booking.</li>
+  </ul>
+</div>
+`;
+
+function openTermsModal() {
+  const u = UI[curLang];
+  document.getElementById('tm-title').textContent = u.tmTitle;
+  document.getElementById('tm-sub').textContent = u.tmSub;
+  document.getElementById('tm-agree-btn').textContent = u.tmAgreeBtn;
+  const bodyEl = document.getElementById('tm-body');
+  if (curLang === 'en') {
+    bodyEl.innerHTML = FULL_TERMS_EN_HTML;
+  } else if (window.FULL_TERMS_I18N && window.FULL_TERMS_I18N[curLang]) {
+    bodyEl.innerHTML = window.FULL_TERMS_I18N[curLang];
+  } else {
+    const summaryHtml = u.tmSections.map(sec => `
+      <div class="modal-sec">
+        <h4>${esc(sec.h)}</h4>
+        <ul>${sec.items.map(it => `<li>${esc(it)}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+    bodyEl.innerHTML = summaryHtml + '<div class="tm-note-banner">📜 Official Full Terms &amp; Conditions (Sections 1–12 &amp; Acceptance · English Binding Text)</div>' + FULL_TERMS_EN_HTML;
+  }
+  bodyEl.scrollTop = 0;
+  document.body.classList.add('modal-open');
+  document.getElementById('terms-modal').classList.add('open');
+}
+
+function closeTermsModal() {
+  document.getElementById('terms-modal').classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+function acceptTermsFromModal() {
+  document.getElementById('chk-terms').checked = true;
+  clearTermsWarn();
+  closeTermsModal();
+}
+
+function generateReceipt() {
+  if (!document.getElementById('chk-terms').checked) {
+    const box = document.getElementById('terms-consent');
+    box.classList.add('warn');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const t = SITE_CONFIG.tours[curTourIdx];
+  const cm = CAL_MONTHS[curMonthIdx];
+  const pr = calcTourPricing(t, curPax);
+  const slotTxt = curSlot === 'am' ? t.amSub.en : t.pmSub.en;
+  const gName = document.getElementById('in-name').value.trim() || 'Valued Guest';
+  const rawHotel = document.getElementById('in-hotel').value.trim();
+  const hotel = rawHotel || 'Arthur Travel Office (Vang Vieng Center)';
+  const phone = document.getElementById('in-phone').value.trim() || 'Provided via WhatsApp';
+  const gEmail = document.getElementById('in-email').value.trim() || 'Not provided';
+  const rawMap = document.getElementById('in-pickup-map').value.trim();
+  const pickupMapUrl = resolvePickupMapUrl(rawMap, rawHotel);
+  const payIdx = Math.max(0, document.getElementById('sel-pay').selectedIndex);
+  const payLabelLocal = UI[curLang].payOpts[payIdx] || UI[curLang].payOpts[0];
+  const payLabelEn = PAY_METHODS_EN[payIdx] || PAY_METHODS_EN[0];
+  const arrIdx = Math.max(0, document.getElementById('sel-arr-mode').selectedIndex);
+  const arrEn = ARR_MODES_EN[arrIdx] || '';
+  const arrLocal = arrIdx > 0 ? (UI[curLang].arrOpts[arrIdx] || '') : '';
+  const trainNo = document.getElementById('in-train-no').value.trim();
+  const trainTime = document.getElementById('in-train-time').value.trim();
+  const depInfo = document.getElementById('in-dep-info').value.trim();
+  const trainNote = (arrIdx === 1 && (trainNo || trainTime))
+    ? `${trainNo ? 'Train ' + trainNo : ''}${trainNo && trainTime ? ' · ' : ''}${trainTime ? 'Arr ' + trainTime : ''}`
+    : '';
+  const ref = `AT-${cm.year}${String(curDay).padStart(2,'0')}-${Math.floor(100 + Math.random()*899)}`;
+  const dateStr = `${cm.mShort} ${curDay}, ${cm.year}`;
+
+  let weightSummary = '';
+  if (t.requiresWeight) {
+    const parts = [];
+    for (let i = 0; i < curPax; i++) {
+      const el = document.getElementById(`in-w-${i}`);
+      const w = (el ? el.value.trim() : (passengerWeights[i] || '').trim());
+      parts.push(`P${i + 1}: ${w ? w + ' kg' : 'TBD'}`);
+    }
+    weightSummary = parts.join(', ');
+  }
+
+  document.getElementById('rc-id').textContent = `REF: ${ref}`;
+  document.getElementById('rc-rows').innerHTML = `
+    <div><strong>Activity:</strong> ${esc(t.name[curLang])}</div>
+    <div><strong>Date &amp; Slot:</strong> ${esc(dateStr)} · ${esc(slotTxt)}</div>
+    <div><strong>Guests &amp; Total:</strong> ${curPax} Pax ($${pr.unit}/pp) = <strong style="color:#784E36;">$${pr.total} USD</strong></div>
+    ${t.requiresWeight ? `<div><strong>Passenger Weights:</strong> ${esc(weightSummary)}</div>` : ''}
+    <div><strong>Payment Method:</strong> ${esc(payLabelLocal)}</div>
+    <div><strong>Guest Name:</strong> ${esc(gName)} · <strong>Contact:</strong> ${esc(phone)}</div>
+    <div><strong>Guest Email:</strong> ${esc(gEmail)}</div>
+    <div><strong>Pickup Point:</strong> ${esc(hotel)} · <a href="${esc(pickupMapUrl)}" target="_blank" rel="noopener" style="color:#2E6F40;font-weight:800;">📍 Open Map ↗</a></div>
+    ${arrLocal ? `<div><strong>Arrival:</strong> ${esc(arrLocal)}${trainNote ? ' (' + esc(trainNote) + ')' : ''}</div>` : ''}
+    ${depInfo ? `<div><strong>Departure:</strong> ${esc(depInfo)}</div>` : ''}
+    <div style="color:#166534;font-weight:700;">✓ Terms &amp; Conditions: Accepted</div>
+  `;
+
+  lastBookingText = [
+    `Hello Arthur Travel! Booking Request [${ref}]:`,
+    `- Activity: ${t.name.en}`,
+    `- Date: ${dateStr} (${slotTxt})`,
+    `- Guests: ${curPax} Pax ($${pr.unit}/pax) => Total: $${pr.total} USD`,
+    t.requiresWeight ? `- Passenger Weights: ${weightSummary}` : null,
+    `- Payment Method: ${payLabelEn}`,
+    `- Name: ${gName}`,
+    `- Guest Email: ${gEmail}`,
+    `- Pickup Hotel: ${hotel}`,
+    `- Pickup Map: ${pickupMapUrl}`,
+    arrEn ? `- Arrival: ${arrEn}${trainNote ? ' (' + trainNote + ')' : ''}` : null,
+    depInfo ? `- Departure: ${depInfo}` : null,
+    `- Contact: ${phone}`,
+    `- Terms & Conditions: Accepted`
+  ].filter(Boolean).join('\n');
+
+  document.getElementById('rc-wa-link').href = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lastBookingText)}`;
+  const card = document.getElementById('receipt-card');
+  card.classList.add('open');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openEmailSummary() {
+  if (!SITE_CONFIG.notifyEmail) {
+    alert('Test Sandbox Mode: Email delivery link will point to your business email once you confirm which email address should receive guest bookings!');
+    return;
+  }
+  const subj = encodeURIComponent('Arthur Travel Booking Request');
+  window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
+}
+
+const GALLERY_TITLES = {
+  photos: { en: '📷 Photo Gallery (Tap to Expand)', fr: '📷 Galerie Photos (Cliquer pour agrandir)', de: '📷 Fotogalerie (Zum Vergrößern tippen)', hi: '📷 फोटो गैलरी (बड़ा देखने के लिए टैप करें)', ru: '📷 Фотогалерея (Нажмите для увеличения)', zh: '📷 实拍照片墙（点击可全屏放大）' },
+  both: { en: '📷 Photos & Flight Videos', fr: '📷 Photos et Vidéos de Vol', de: '📷 Fotos & Flugvideos', hi: '📷 फोटो और उड़ान वीडियो', ru: '📷 Фото и Видео Полётов', zh: '📷 实拍照片与飞行视频墙' }
+};
+
+let lbPhotos = [];
+let lbIdx = 0;
+
+function stopModalVideos() {
+  document.querySelectorAll('#md-video-grid video').forEach(v => {
+    try { v.pause(); } catch (e) {}
+  });
+}
+
+function openLightbox(idx) {
+  if (!lbPhotos.length) return;
+  lbIdx = (idx + lbPhotos.length) % lbPhotos.length;
+  const item = lbPhotos[lbIdx];
+  document.getElementById('lb-img').src = item.src;
+  const cap = (item.label && (item.label[curLang] || item.label.en)) || '';
+  document.getElementById('lb-cap').textContent = lbPhotos.length > 1 ? `${cap} (${lbIdx + 1} / ${lbPhotos.length})` : cap;
+  const showNav = lbPhotos.length > 1 ? 'flex' : 'none';
+  document.getElementById('lb-prev').style.display = showNav;
+  document.getElementById('lb-next').style.display = showNav;
+  document.getElementById('img-lightbox').classList.add('open');
+}
+
+function stepLightbox(delta) {
+  openLightbox(lbIdx + delta);
+}
+
+function closeLightbox() {
+  document.getElementById('img-lightbox').classList.remove('open');
+}
+
+function openDetails(idx) {
+  stopModalVideos();
+  modalTourIdx = idx;
+  const t = SITE_CONFIG.tours[idx];
+  const u = UI[curLang];
+  const heroImg = document.getElementById('md-img');
+  heroImg.src = t.img;
+  heroImg.style.objectPosition = t.pos || 'center center';
+  document.getElementById('md-badge').textContent = `⏱ ${t.details.duration[curLang]}`;
+  document.getElementById('md-title').textContent = t.name[curLang];
+  document.getElementById('md-intro').textContent = (t.details.intro && t.details.intro[curLang]) ? t.details.intro[curLang] : t.desc[curLang];
+
+  const allMedia = (t.media && t.media.length) ? t.media : [];
+  const photos = allMedia.filter(m => m.type === 'img');
+  const videos = allMedia.filter(m => m.type === 'video');
+  lbPhotos = photos;
+
+  const galSec = document.getElementById('md-gallery-sec');
+  const pGrid = document.getElementById('md-photo-grid');
+  const vGrid = document.getElementById('md-video-grid');
+
+  if (photos.length > 1 || videos.length > 0) {
+    galSec.style.display = 'block';
+    document.getElementById('md-h-gallery').textContent = videos.length > 0 ? GALLERY_TITLES.both[curLang] : GALLERY_TITLES.photos[curLang];
+    if (photos.length > 0) {
+      pGrid.style.display = 'grid';
+      pGrid.className = 'md-gallery-grid' + (photos.length >= 3 ? ' cols-3' : '');
+      pGrid.innerHTML = photos.map((p, i) => {
+        const cap = (p.label && (p.label[curLang] || p.label.en)) || '';
+        return `<button type="button" class="md-photo-tile" onclick="openLightbox(${i})">
+          <img src="${esc(p.src)}" alt="${esc(cap)}" style="object-position:${esc(p.pos || 'center center')}">
+          <span class="md-photo-zoom">⤢</span>
+          ${cap ? `<span class="md-photo-cap">${esc(cap)}</span>` : ''}
+        </button>`;
+      }).join('');
+    } else {
+      pGrid.style.display = 'none';
+      pGrid.innerHTML = '';
+    }
+    if (videos.length > 0) {
+      vGrid.style.display = 'grid';
+      vGrid.innerHTML = videos.map(v => {
+        const cap = (v.label && (v.label[curLang] || v.label.en)) || '';
+        return `<div class="md-vid-card">
+          <video controls playsinline preload="metadata" poster="${esc(v.poster || '')}">
+            <source src="${esc(v.src)}" type="video/mp4">
+          </video>
+          ${cap ? `<div class="md-vid-lbl">${esc(cap)}</div>` : ''}
+        </div>`;
+      }).join('');
+    } else {
+      vGrid.style.display = 'none';
+      vGrid.innerHTML = '';
+    }
+  } else {
+    galSec.style.display = 'none';
+    pGrid.innerHTML = '';
+    vGrid.innerHTML = '';
+  }
+
+  const st = t.details.secTitles;
+  document.getElementById('md-h-hi').textContent = (st && st.h1 && st.h1[curLang]) ? st.h1[curLang] : u.detHighlights;
+  document.getElementById('md-h-inc').textContent = (st && st.h2 && st.h2[curLang]) ? st.h2[curLang] : u.detIncluded;
+  document.getElementById('md-h-note').textContent = (st && st.h3 && st.h3[curLang]) ? st.h3[curLang] : u.detNotes;
+  document.getElementById('md-ul-hi').innerHTML = t.details.hi[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-ul-inc').innerHTML = t.details.inc[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-ul-note').innerHTML = t.details.note[curLang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('md-book-btn').textContent = u.detBook;
+  document.querySelector('#tour-modal .modal-body').scrollTop = 0;
+  document.body.classList.add('modal-open');
+  document.getElementById('tour-modal').classList.add('open');
+}
+
+function closeDetails() {
+  stopModalVideos();
+  closeLightbox();
+  document.getElementById('tour-modal').classList.remove('open');
+  document.body.classList.remove('modal-open');
+}
+
+function bookFromModal() {
+  closeDetails();
+  pickTourScroll(modalTourIdx);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('img-lightbox').classList.contains('open')) {
+      closeLightbox();
+    } else {
+      closeDetails();
+      closeTermsModal();
+    }
+  }
+});
+
+renderLangMenu();
+renderArrivalOptions();
+renderPaymentOptions();
+renderTours();
+renderCalendar();
+</script>
+</body>
+</html>
