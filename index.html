@@ -885,7 +885,7 @@
 const SITE_CONFIG = {
   previewMode: new URLSearchParams(window.location.search).get('preview') !== '0',
   whatsapp: '8562029290245',
-  notifyEmail: '', // Ready to bind client email once provided
+  notifyEmail: 'totpbd@gmail.com', // Client booking notification email
   domain: 'arthur-travel-vangvieng.la',
   tours: [
     {
@@ -2785,10 +2785,7 @@ function generateReceipt() {
 }
 
 function openEmailSummary() {
-  if (!SITE_CONFIG.notifyEmail) {
-    alert('Test Sandbox Mode: Email delivery link will point to your business email once you confirm which email address should receive guest bookings!');
-    return;
-  }
+  if (!SITE_CONFIG.notifyEmail) return;
   const subj = encodeURIComponent('Arthur Travel Booking Request');
   window.location.href = `mailto:${SITE_CONFIG.notifyEmail}?subject=${subj}&body=${encodeURIComponent(lastBookingText)}`;
 }
